@@ -1,7 +1,7 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Yuva Mobiles - Full Production Backend Server
-"Premium Quality • Best Price • Trusted Service"
+"Premium Quality â€¢ Best Price â€¢ Trusted Service"
 
 Features:
 - Sales & Billing (POS) with instant WhatsApp invoice generation
@@ -269,24 +269,24 @@ def init_database():
     # Seed / Update Store Info
     default_settings = {
         "shop_name": "Yuva Mobiles",
-        "tagline": "Premium Quality • Best Price • Trusted Service",
+        "tagline": "Premium Quality â€¢ Best Price â€¢ Trusted Service",
         "phone": "+91 94432 89258",
         "whatsapp": "919443289258",
         "email": "yuvamobiles02@gmail.com",
         "address": "Maccano Estate, Velappanchavadi, Poonamallee High Road, Chennai, Tamil Nadu - 600077",
         "map_link": "https://share.google/tgVATA9iNxbfaAJUW",
         "timing": "Monday to Sunday: 9:30 AM - 9:30 PM",
-        "doorstep_window": "Chennai & Velappanchavadi Doorstep Delivery in 2-4 Hours • Technician visit within 90 minutes",
+        "doorstep_window": "Chennai & Velappanchavadi Doorstep Delivery in 2-4 Hours â€¢ Technician visit within 90 minutes",
         "delivery_fee": "0"
     }
     for k, v in default_settings.items():
         c.execute("INSERT OR REPLACE INTO store_settings (key, value) VALUES (?, ?)", (k, v))
 
     # Seed Default Admin Account
-    admin_email = "admin@yuvamobiles.com"
+    admin_email = "admin@gmail.com"
     c.execute("SELECT id FROM users WHERE email = ?", (admin_email,))
     if not c.fetchone():
-        admin_pass = hash_password("admin123")
+        admin_pass = hash_password("admin@123")
         c.execute("""
             INSERT INTO users (name, email, phone, password_hash, role, address, created_at)
             VALUES (?, ?, ?, ?, 'admin', ?, ?)
@@ -938,28 +938,28 @@ class YuvaAppHandler(SimpleHTTPRequestHandler):
             notes_text = notes if notes else "None"
             
             admin_msg = (
-                f"🛵 *NEW DOORSTEP SERVICE BOOKING ALERT* 🛵\n"
+                f"ðŸ›µ *NEW DOORSTEP SERVICE BOOKING ALERT* ðŸ›µ\n"
                 f"*Yuva Mobiles - Store Admin Dispatch*\n"
                 f"----------------------------------------\n"
-                f"📋 *Booking ID:* {booking_id}\n"
-                f"👤 *Customer Name:* {name}\n"
-                f"📞 *Customer Phone / WhatsApp:* {phone}\n"
-                f"✉️ *Customer Email:* {email if email else 'Not provided'}\n\n"
-                f"📍 *DOORSTEP SERVICE ADDRESS:*\n"
+                f"ðŸ“‹ *Booking ID:* {booking_id}\n"
+                f"ðŸ‘¤ *Customer Name:* {name}\n"
+                f"ðŸ“ž *Customer Phone / WhatsApp:* {phone}\n"
+                f"âœ‰ï¸ *Customer Email:* {email if email else 'Not provided'}\n\n"
+                f"ðŸ“ *DOORSTEP SERVICE ADDRESS:*\n"
                 f"{address}\n"
                 f"*Pincode:* {pincode} (Velappanchavadi / Chennai)\n\n"
-                f"📱 *DEVICE INFORMATION:*\n"
+                f"ðŸ“± *DEVICE INFORMATION:*\n"
                 f"*Brand & Model:* {brand} {model}\n\n"
-                f"🔧 *REPAIRS & SERVICES REQUESTED:*\n"
+                f"ðŸ”§ *REPAIRS & SERVICES REQUESTED:*\n"
                 f"{issues}\n\n"
-                f"🛡️ *ACCESSORIES & SPECIAL REQUIREMENTS:*\n"
+                f"ðŸ›¡ï¸ *ACCESSORIES & SPECIAL REQUIREMENTS:*\n"
                 f"{notes_text}\n\n"
-                f"📅 *SCHEDULED APPOINTMENT:*\n"
+                f"ðŸ“… *SCHEDULED APPOINTMENT:*\n"
                 f"*Date:* {date} | *Slot:* {time_slot}\n"
                 f"*Service Type:* {service_type}\n"
-                f"💰 *Estimated Bill / Visit Charge:* {cost_str}\n"
+                f"ðŸ’° *Estimated Bill / Visit Charge:* {cost_str}\n"
                 f"----------------------------------------\n"
-                f"⚡ *Action Required:* Please assign technician Ramesh (+91 98840 91823) and confirm doorstep visit with customer at {phone}."
+                f"âš¡ *Action Required:* Please assign technician Ramesh (+91 98840 91823) and confirm doorstep visit with customer at {phone}."
             )
             admin_wa_url = f"https://wa.me/91{admin_phone}?text={quote(admin_msg)}"
             sys.stderr.write(f"[ADMIN NOTIFICATION] Doorstep service booking {booking_id} notified to Admin WhatsApp 9443289258 for customer {name} ({phone}) at {address}\n")
@@ -1274,7 +1274,7 @@ class YuvaAppHandler(SimpleHTTPRequestHandler):
             conn.commit()
             conn.close()
 
-            self.send_json({"expenseId": exp_id, "message": f"Expense of ₹{amount} recorded.", "success": True})
+            self.send_json({"expenseId": exp_id, "message": f"Expense of â‚¹{amount} recorded.", "success": True})
             return
 
         # 9. ADMIN: Add New Product / Stock Item
@@ -1640,7 +1640,7 @@ def run_server():
     print("YUVA MOBILES FULL-STACK SERVER RUNNING")
     print(f"Local URL:     http://localhost:{PORT}")
     print("Map Link:      https://share.google/tgVATA9iNxbfaAJUW")
-    print("Admin Login:   admin@yuvamobiles.com  (Password: admin123)")
+    print("Admin Login:   admin@gmail.com  (Password: admin@123)")
     print("Customer Login: customer@gmail.com    (Password: customer123)")
     print("Features:      Sales Billing (WhatsApp) | Purchases | Expenses | Stock Update")
     print("=" * 70)
@@ -1652,3 +1652,4 @@ def run_server():
 
 if __name__ == "__main__":
     run_server()
+

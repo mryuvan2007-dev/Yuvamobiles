@@ -83,8 +83,8 @@ docker run -d -p 8000:8000 --name yuva-app yuva-mobiles
 ## 🔐 Credentials & Default Accounts
 - **Admin Portal:**
   - URL: `http://localhost:8000` (Click "Admin Portal" or open the menu)
-  - Email: `admin@yuvamobiles.com`
-  - Password: `admin123`
+  - Email: `admin@gmail.com`
+  - Password: `admin@123`
 - **Customer Demo Account:**
   - Email: `customer@gmail.com`
   - Password: `customer123`

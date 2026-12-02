@@ -283,18 +283,19 @@ def init_database():
         c.execute("INSERT OR REPLACE INTO store_settings (key, value) VALUES (?, ?)", (k, v))
 
     # Seed Default Admin Account
-    admin_email = "admin@yuvamobiles.com"
-    c.execute("SELECT id FROM users WHERE email = ?", (admin_email,))
-    if not c.fetchone():
-        admin_pass = hash_password("admin123")
+    admin_email = "admin@gmail.com"
+    admin_pass = hash_password("admin@123")
+    c.execute("SELECT id, email FROM users WHERE role = 'admin' LIMIT 1")
+    admin_row = c.fetchone()
+    if not admin_row:
         c.execute("""
             INSERT INTO users (name, email, phone, password_hash, role, address, created_at)
             VALUES (?, ?, ?, ?, 'admin', ?, ?)
         """, ("Yuva Admin", admin_email, "+91 94432 89258", admin_pass, "Yuva Mobiles, Velappanchavadi, Chennai", datetime.now().isoformat()))
     else:
         c.execute("""
-            UPDATE users SET phone = '+91 94432 89258', address = 'Yuva Mobiles, Velappanchavadi, Chennai' WHERE email = ?
-        """, (admin_email,))
+            UPDATE users SET name = ?, email = ?, phone = ?, password_hash = ?, address = ? WHERE id = ?
+        """, ("Yuva Admin", admin_email, "+91 94432 89258", admin_pass, "Yuva Mobiles, Velappanchavadi, Chennai", admin_row["id"]))
 
     # Seed Default Customer Account
     cust_email = "customer@gmail.com"
@@ -1640,7 +1641,7 @@ def run_server():
     print("YUVA MOBILES FULL-STACK SERVER RUNNING")
     print(f"Local URL:     http://localhost:{PORT}")
     print("Map Link:      https://share.google/tgVATA9iNxbfaAJUW")
-    print("Admin Login:   admin@yuvamobiles.com  (Password: admin123)")
+    print("Admin Login:   admin@gmail.com  (Password: admin@123)")
     print("Customer Login: customer@gmail.com    (Password: customer123)")
     print("Features:      Sales Billing (WhatsApp) | Purchases | Expenses | Stock Update")
     print("=" * 70)

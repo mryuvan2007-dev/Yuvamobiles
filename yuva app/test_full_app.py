@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Yuva Mobiles - Comprehensive End-to-End Automated Test Suite
 Tests:
@@ -68,8 +68,8 @@ def run_tests():
 
     # TEST 2: Admin Login
     st, data = request_json("/api/auth/login", method="POST", data={
-        "email": "admin@yuvamobiles.com",
-        "password": "admin123"
+        "email": "admin@gmail.com",
+        "password": "admin@123"
     })
     assert_test(st == 200 and "token" in data and data["user"]["role"] == "admin", "2. Admin Authentication", f"Role: {data.get('user', {}).get('role')}")
     admin_token = data.get("token")
@@ -230,3 +230,4 @@ def run_tests():
 
 if __name__ == "__main__":
     run_tests()
+

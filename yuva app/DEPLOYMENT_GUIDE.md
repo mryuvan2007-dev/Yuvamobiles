@@ -1,20 +1,20 @@
-# 🚀 YUVA MOBILES - ONLINE DEPLOYMENT & PRODUCTION GUIDE
+﻿# ðŸš€ YUVA MOBILES - ONLINE DEPLOYMENT & PRODUCTION GUIDE
 
-"Premium Quality • Best Price • Trusted Service"  
+"Premium Quality â€¢ Best Price â€¢ Trusted Service"  
 **Location:** Maccano Estate, Velappanchavadi, Poonamallee High Road, Chennai, Tamil Nadu - 600077  
 **Official WhatsApp / Phone:** +91 94432 89258  
 **Google Maps:** [https://share.google/tgVATA9iNxbfaAJUW](https://share.google/tgVATA9iNxbfaAJUW)
 
 ---
 
-## ⚡ Concurrency & Multi-User Architecture
+## âš¡ Concurrency & Multi-User Architecture
 - **Multi-Threaded Server:** Powered by Python `ThreadingHTTPServer` dispatching concurrent threads per connection.
 - **SQLite WAL Mode:** Write-Ahead Logging (`PRAGMA journal_mode=WAL;`) with 15-second busy timeout (`PRAGMA busy_timeout=15000;`) prevents database locks and ensures lag-free simultaneous customer checkouts and admin billing.
 - **Automated Test Suite:** Verified across 20 test stages including 25 simultaneous concurrent requests under load.
 
 ---
 
-## 🌐 Instant Online Deployment Options
+## ðŸŒ Instant Online Deployment Options
 
 ### Option 1: Render.com (Recommended Free Hosting)
 1. Push this repository to **GitHub**.
@@ -80,11 +80,11 @@ docker run -d -p 8000:8000 --name yuva-app yuva-mobiles
 
 ---
 
-## 🔐 Credentials & Default Accounts
+## ðŸ” Credentials & Default Accounts
 - **Admin Portal:**
   - URL: `http://localhost:8000` (Click "Admin Portal" or open the menu)
-  - Email: `admin@yuvamobiles.com`
-  - Password: `admin123`
+  - Email: `admin@gmail.com`
+  - Password: `admin@123`
 - **Customer Demo Account:**
   - Email: `customer@gmail.com`
   - Password: `customer123`
@@ -92,7 +92,7 @@ docker run -d -p 8000:8000 --name yuva-app yuva-mobiles
 
 ---
 
-## 🛠️ Feature Verification Checklist
+## ðŸ› ï¸ Feature Verification Checklist
 - [x] Multi-user registration and simultaneous logins.
 - [x] Real-time atomic stock decrement on customer cart orders and admin sales.
 - [x] Vyapar POS Billing with Cash and Bank accounts (`City Union Bank`, `Bank Of Baroda`, etc.).
@@ -102,3 +102,4 @@ docker run -d -p 8000:8000 --name yuva-app yuva-mobiles
 - [x] Admin stock management: fix/change prices, add stock, delete stock.
 - [x] Admin service pricing portal: fix service rates, repair duration, warranty.
 - [x] Healthcheck endpoint `/api/health` returning 200 OK for uptime monitors.
+

@@ -1,5 +1,5 @@
-# Yuva Mobiles - Fullstack Web Application & Backend Server
-> **"Premium Quality • Best Price • Trusted Service"**
+﻿# Yuva Mobiles - Fullstack Web Application & Backend Server
+> **"Premium Quality â€¢ Best Price â€¢ Trusted Service"**
 
 Complete production-ready web platform for **Yuva Mobiles**, featuring:
 - **Pre-Book Mobile Service**: Doorstep home technician visit or In-Shop fast-track workbench appointment.
@@ -13,11 +13,11 @@ Complete production-ready web platform for **Yuva Mobiles**, featuring:
 
 ---
 
-## 🔑 Login Credentials
+## ðŸ”‘ Login Credentials
 
 ### 1. Admin Portal
-- **Email:** `admin@yuvamobiles.com`
-- **Password:** `admin123`
+- **Email:** `admin@gmail.com`
+- **Password:** `admin@123`
 - **Capabilities:**
   - Update product stock numbers & prices in real-time
   - Add new products / Remove items
@@ -32,7 +32,7 @@ Complete production-ready web platform for **Yuva Mobiles**, featuring:
 
 ---
 
-## 🚀 Running Locally
+## ðŸš€ Running Locally
 
 ```bash
 cd c:\antigravity
@@ -42,7 +42,7 @@ Open **[http://localhost:8000](http://localhost:8000)** in your browser.
 
 ---
 
-## 🌐 Deploying to Live Servers
+## ðŸŒ Deploying to Live Servers
 
 ### Option 1: Render (1-Click Deployment)
 1. Push this folder to a GitHub repository.
@@ -74,23 +74,24 @@ docker run -p 8000:8000 yuva-mobiles
 
 ---
 
-## 📂 File Architecture
+## ðŸ“‚ File Architecture
 
 ```
 c:\antigravity\
-├── server.py             # Multi-threaded production Python backend & REST API
-├── yuva_mobiles.db       # Persistent SQLite database (Users, Inventory, Bookings, Orders)
-├── index.html            # Single-page frontend with Admin & Customer modals
-├── css\
-│   └── style.css         # Responsive modern design system & Admin table styles
-├── js\
-│   ├── app.js            # Frontend logic, REST API client, stock decrement, auth & modals
-│   └── data.js           # Static catalog fallback, services, brands & FAQ constants
-├── assets\
-│   └── images\
-│       └── yuva-logo.jpg # Official Yuva Mobiles logo
-├── Dockerfile            # Container deployment configuration
-├── Procfile              # Cloud process declaration for Render / Railway
-├── render.yaml           # Render deployment configuration
-└── requirements.txt      # Clean dependencies manifest
+â”œâ”€â”€ server.py             # Multi-threaded production Python backend & REST API
+â”œâ”€â”€ yuva_mobiles.db       # Persistent SQLite database (Users, Inventory, Bookings, Orders)
+â”œâ”€â”€ index.html            # Single-page frontend with Admin & Customer modals
+â”œâ”€â”€ css\
+â”‚   â””â”€â”€ style.css         # Responsive modern design system & Admin table styles
+â”œâ”€â”€ js\
+â”‚   â”œâ”€â”€ app.js            # Frontend logic, REST API client, stock decrement, auth & modals
+â”‚   â””â”€â”€ data.js           # Static catalog fallback, services, brands & FAQ constants
+â”œâ”€â”€ assets\
+â”‚   â””â”€â”€ images\
+â”‚       â””â”€â”€ yuva-logo.jpg # Official Yuva Mobiles logo
+â”œâ”€â”€ Dockerfile            # Container deployment configuration
+â”œâ”€â”€ Procfile              # Cloud process declaration for Render / Railway
+â”œâ”€â”€ render.yaml           # Render deployment configuration
+â””â”€â”€ requirements.txt      # Clean dependencies manifest
 ```
+

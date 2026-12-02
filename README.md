@@ -16,8 +16,8 @@ Complete production-ready web platform for **Yuva Mobiles**, featuring:
 ## 🔑 Login Credentials
 
 ### 1. Admin Portal
-- **Email:** `admin@yuvamobiles.com`
-- **Password:** `admin123`
+- **Email:** `admin@gmail.com`
+- **Password:** `admin@123`
 - **Capabilities:**
   - Update product stock numbers & prices in real-time
   - Add new products / Remove items
