@@ -1,0 +1,2 @@
+# Yuva Mobiles - Fully self-contained with Python Standard Library
+# Zero external packages required for core server execution.

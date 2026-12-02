@@ -1,0 +1,14 @@
+﻿__pycache__/
+*.pyc
+*.pyo
+*.log
+server_err.log
+server_out.log
+.env
+.DS_Store
+Thumbs.db
+*.tmp
+
+yuva_mobiles.db
+yuva app/yuva_mobiles.db
+

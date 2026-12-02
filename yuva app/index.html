@@ -1,0 +1,2332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yuva Mobiles | Pre-Book Mobile Service & Shop Stock Doorstep Delivery</title>
+  <meta name="description" content="Yuva Mobiles - Premium Quality, Best Price, Trusted Service. Pre-book mobile repair services at your doorstep or store, and order smartphones & accessories delivered to your doorstep in 2 hours.">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/jpeg" href="assets/images/yuva-logo.jpg">
+
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- =======================================================================
+       Top Notification Bar
+       ======================================================================= -->
+  <div class="top-bar">
+    <div class="container top-bar-content">
+      <div class="top-bar-left">
+        <span class="top-bar-item">
+          <i data-lucide="map-pin" style="width: 14px; height: 14px;"></i>
+          <a href="https://share.google/tgVATA9iNxbfaAJUW" target="_blank" style="color: inherit; text-decoration: underline;" id="topBarAddress">
+            Maccano Estate, Velappanchavadi, Poonamallee High Road, Chennai (View on Map)
+          </a>
+        </span>
+        <span class="top-bar-item">
+          <i data-lucide="clock" style="width: 14px; height: 14px;"></i>
+          <span id="topBarTimings">Open Daily: 9:30 AM - 9:30 PM</span>
+        </span>
+      </div>
+      <div class="top-bar-right">
+        <span class="badge-pulse">
+          <span class="pulse-dot"></span>
+          <span>Doorstep Express: 2-Hour Delivery & 30-Min Repairs Active</span>
+        </span>
+        <span class="top-bar-item">
+          <i data-lucide="phone-call" style="width: 14px; height: 14px;"></i>
+          <a href="tel:+919443289258" style="color: inherit; font-weight: 700;" id="topBarPhone">+91 94432 89258</a>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       Main Header Navigation
+       ======================================================================= -->
+  <header class="main-header">
+    <div class="container header-inner">
+      <!-- Brand Logo & Name -->
+      <a href="#home" class="brand-logo-wrap">
+        <img src="assets/images/yuva-logo.jpg" alt="Yuva Mobiles Logo" class="brand-logo-img">
+        <div class="brand-text-block">
+          <h1 id="brandHeaderTitle">
+            YUVA <span class="blue-mark">MOBILES</span>
+            <span class="verified-icon" title="Verified Trusted Service">
+              <i data-lucide="badge-check" style="width: 22px; height: 22px; fill: #2563eb; color: white;"></i>
+            </span>
+          </h1>
+          <div class="brand-tagline-sub" id="brandTaglineSub">Premium Quality • Best Price • Trusted Service</div>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="desktop-nav">
+        <a href="#service-booking" class="nav-link">Book Service</a>
+        <a href="#shop-stocks" class="nav-link">Shop Stocks</a>
+        <a href="#doorstep-features" class="nav-link">Doorstep Care</a>
+        <a href="#track-status" class="nav-link">Track Status</a>
+        <a href="#store-location" class="nav-link">Store & Map</a>
+        <a href="#faqs" class="nav-link">FAQs</a>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="header-actions">
+        <!-- Auth / Profile Button -->
+        <div id="headerAuthSection">
+          <button class="btn-user-auth" id="btnHeaderAuth" onclick="openAuthModal()">
+            <i data-lucide="user" style="width: 16px; height: 16px;"></i>
+            <span>Login / Sign Up</span>
+          </button>
+        </div>
+
+        <button class="btn-icon-cart" id="btnOpenCart" title="View Cart & Checkout">
+          <i data-lucide="shopping-bag" style="width: 20px; height: 20px;"></i>
+          <span class="cart-count" id="cartBadgeCount">0</span>
+        </button>
+
+        <a href="#service-booking" class="btn-book-nav">
+          <i data-lucide="wrench" style="width: 16px; height: 16px;"></i>
+          <span>Book Repair</span>
+        </a>
+
+        <button class="mobile-menu-btn" id="mobileToggle" aria-label="Toggle Menu">
+          <i data-lucide="menu" style="width: 24px; height: 24px;"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-drawer" id="mobileNavDrawer">
+      <div class="mobile-nav-links">
+        <a href="#service-booking">Pre-Book Mobile Service</a>
+        <a href="#shop-stocks">Shop Inventory & Doorstep Order</a>
+        <a href="#track-status">Track Booking / Order Status</a>
+        <a href="#doorstep-features">Why Yuva Mobiles</a>
+        <a href="#store-location">Store Location & Working Hours</a>
+        <a href="#faqs">Frequently Asked Questions</a>
+      </div>
+      <div style="display: flex; gap: 0.75rem; margin-top: 1rem;">
+        <button class="btn-user-auth" onclick="openAuthModal()" style="flex: 1; justify-content: center;">
+          <i data-lucide="user"></i> Account Login
+        </button>
+        <a href="https://wa.me/919443289258" target="_blank" class="btn-primary-hero" style="flex: 1; justify-content: center; background: #25d366;">
+          <i data-lucide="message-circle"></i> WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       Hero Section
+       ======================================================================= -->
+  <section class="hero-section" id="home">
+    <div class="hero-bg-glow"></div>
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-tag">
+          <i data-lucide="sparkles" style="width: 16px; height: 16px; color: #38bdf8;"></i>
+          <span>Chennai Velappanchavadi's #1 Doorstep Mobile Care & Retail Hub</span>
+        </div>
+        <h1 class="hero-title">
+          Smart Mobile Repairs & Live Shop Stocks, <span class="highlight-blue">At Your Doorstep.</span>
+        </h1>
+        <p class="hero-desc">
+          Pre-book hassle-free mobile servicing right at your home doorstep, or browse our shop shelves and get certified smartphones & genuine accessories delivered in 2 hours.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#service-booking" class="btn-primary-hero">
+            <i data-lucide="home" style="width: 18px; height: 18px;"></i>
+            <span>Book Doorstep Service</span>
+          </a>
+          <a href="#shop-stocks" class="btn-secondary-hero">
+            <i data-lucide="shopping-cart" style="width: 18px; height: 18px;"></i>
+            <span>Order In-Stock Items</span>
+          </a>
+        </div>
+
+        <div class="hero-stats-row">
+          <div class="hero-stat-item">
+            <h4>15,000+</h4>
+            <p>Mobiles Repaired</p>
+          </div>
+          <div class="hero-stat-item">
+            <h4>30 Mins</h4>
+            <p>Doorstep Turnaround</p>
+          </div>
+          <div class="hero-stat-item">
+            <h4>6 Months</h4>
+            <p>Repair Warranty</p>
+          </div>
+          <div class="hero-stat-item">
+            <h4>4.9 ★</h4>
+            <p>1,400+ Reviews</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Interactive Card Preview -->
+      <div class="hero-card-preview">
+        <div class="hero-badge-floating">
+          <i data-lucide="shield-check" style="width: 14px; height: 14px;"></i>
+          <span>100% Genuine Spare Parts</span>
+        </div>
+
+        <div class="hero-logo-display">
+          <img src="assets/images/yuva-logo.jpg" alt="Yuva Mobiles Emblem">
+          <div class="hero-brand-meta">
+            <h3 id="heroBrandName">Yuva Mobiles</h3>
+            <p id="heroBrandTagline">Mobile Services • Premium Quality • Best Price</p>
+          </div>
+        </div>
+
+        <div class="hero-feature-pills">
+          <div class="feature-pill-item">
+            <div class="pill-icon-box">
+              <i data-lucide="truck"></i>
+            </div>
+            <div class="pill-text">
+              <h5>Technician At Your Doorstep</h5>
+              <p>We arrive at your home with precision tools & original parts.</p>
+            </div>
+          </div>
+
+          <div class="feature-pill-item">
+            <div class="pill-icon-box" style="background: rgba(16, 185, 129, 0.2); color: #34d399;">
+              <i data-lucide="package-check"></i>
+            </div>
+            <div class="pill-text">
+              <h5>Live Store Stock & Express Delivery</h5>
+              <p>Order phones & accessories straight to your door in 2-4 hours.</p>
+            </div>
+          </div>
+
+          <div class="feature-pill-item">
+            <div class="pill-icon-box" style="background: rgba(245, 158, 11, 0.2); color: #fbbf24;">
+              <i data-lucide="search-check"></i>
+            </div>
+            <div class="pill-text">
+              <h5>Real-Time Live Status Tracking</h5>
+              <p>Track repair diagnosis or delivery rider live on your screen.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       Quick Access Highlight Cards
+       ======================================================================= -->
+  <section class="container quick-access-section">
+    <div class="quick-grid">
+      <!-- Card 1: Doorstep Repair -->
+      <div class="quick-card doorstep-featured">
+        <div>
+          <div class="quick-card-header">
+            <div class="quick-icon-circle">
+              <i data-lucide="home"></i>
+            </div>
+            <span class="quick-tag">Fastest & Popular</span>
+          </div>
+          <h3>Doorstep Service</h3>
+          <p>Technician visits your home or office in 90 mins. Repair done live in front of your eyes in 30 minutes.</p>
+        </div>
+        <a href="#service-booking" class="quick-card-link">
+          <span>Book Doorstep Fix</span>
+          <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+        </a>
+      </div>
+
+      <!-- Card 2: In-Store Pre-Booking -->
+      <div class="quick-card">
+        <div>
+          <div class="quick-card-header">
+            <div class="quick-icon-circle">
+              <i data-lucide="store"></i>
+            </div>
+            <span class="quick-tag">VIP Fast-Track</span>
+          </div>
+          <h3>In-Shop Appointment</h3>
+          <p>Pre-book a workbench slot at our Velappanchavadi, Chennai store. Skip the queue, get dedicated technician inspection.</p>
+        </div>
+        <a href="#service-booking" class="quick-card-link">
+          <span>Reserve Shop Slot</span>
+          <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+        </a>
+      </div>
+
+      <!-- Card 3: Shop Stock & Doorstep Delivery -->
+      <div class="quick-card">
+        <div>
+          <div class="quick-card-header">
+            <div class="quick-icon-circle">
+              <i data-lucide="shopping-bag"></i>
+            </div>
+            <span class="quick-tag">2-Hr Delivery</span>
+          </div>
+          <h3>Browse Shop Stock</h3>
+          <p>Explore live stock of new & certified refurbished smartphones, fast chargers, powerbanks and cases.</p>
+        </div>
+        <a href="#shop-stocks" class="quick-card-link">
+          <span>View Inventory</span>
+          <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+        </a>
+      </div>
+
+      <!-- Card 4: Live Status Tracking -->
+      <div class="quick-card">
+        <div>
+          <div class="quick-card-header">
+            <div class="quick-icon-circle">
+              <i data-lucide="activity"></i>
+            </div>
+            <span class="quick-tag">Live 24/7</span>
+          </div>
+          <h3>Track Service / Order</h3>
+          <p>Already booked a service or placed an order? Enter your ID to see technician dispatch or delivery status.</p>
+        </div>
+        <a href="#track-status" class="quick-card-link">
+          <span>Check Status Now</span>
+          <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       Pre-Book Mobile Service Wizard Section
+       ======================================================================= -->
+  <section class="service-booking-section" id="service-booking">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Instant Online Pre-Booking</span>
+        <h2>Pre-Book Your Mobile Service</h2>
+        <p>Choose doorstep home service or an in-shop fast-track visit. Get genuine replacement parts with warranty.</p>
+      </div>
+
+      <div class="booking-wizard-wrapper">
+        <form id="serviceBookingForm">
+          
+          <!-- Step 1: Choose Location Type -->
+          <div class="service-location-toggle">
+            <!-- Option 1: Doorstep -->
+            <label class="location-radio-label">
+              <input type="radio" name="serviceLocationType" value="doorstep" checked>
+              <div class="location-card">
+                <div class="location-icon-box" style="background: rgba(16, 185, 129, 0.12); color: #059669;">
+                  <i data-lucide="truck"></i>
+                </div>
+                <div class="location-card-content">
+                  <h4>Doorstep Service <span class="badge-recom">Recommended</span></h4>
+                  <p>Our Yuva certified technician visits your home or office with repair kit & original spare parts.</p>
+                </div>
+              </div>
+            </label>
+
+            <!-- Option 2: In-Shop Visit -->
+            <label class="location-radio-label">
+              <input type="radio" name="serviceLocationType" value="inshop">
+              <div class="location-card">
+                <div class="location-icon-box">
+                  <i data-lucide="store"></i>
+                </div>
+                <div class="location-card-content">
+                  <h4>In-Shop Visit Appointment</h4>
+                  <p>Visit Yuva Mobiles store at Gandhi Circle. Your spare parts will be reserved, no waiting in line.</p>
+                </div>
+              </div>
+            </label>
+          </div>
+
+          <!-- Step 2: Select Device with Search & Manual Entry -->
+          <div class="device-selection-wrapper" style="margin-bottom: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; flex-wrap: wrap; gap: 0.5rem;">
+              <label style="font-weight: 700; color: var(--secondary); font-size: 0.95rem; margin: 0; display: flex; align-items: center; gap: 0.4rem;">
+                <i data-lucide="smartphone" style="color: var(--primary); width: 18px; height: 18px;"></i>
+                <span>Choose Phone Brand & Exact Model <span class="req">*</span></span>
+              </label>
+              <div style="display: flex; gap: 0.5rem;">
+                <button type="button" class="btn-text" id="btnToggleManualModel" style="font-size: 0.8rem; font-weight: 700; color: #0284c7; background: #e0f2fe; padding: 0.3rem 0.75rem; border-radius: 9999px; border: 1px solid #bae6fd;">
+                  <i data-lucide="edit-3" style="width: 13px; height: 13px; vertical-align: middle;"></i> Type Model Manually
+                </button>
+              </div>
+            </div>
+
+            <!-- Quick Popular Brand Filter Chips -->
+            <div class="brand-chips-wrap" id="brandQuickChips">
+              <!-- Rendered via JavaScript -->
+            </div>
+
+            <!-- Standard Brand & Model Select with Search Bars -->
+            <div id="catalogModelSelectionBlock" class="booking-form-grid" style="margin-bottom: 1rem;">
+              <!-- Brand Search & Dropdown -->
+              <div class="form-group">
+                <label for="brandSearchInput">Search & Select Brand <span class="req">*</span></label>
+                <div class="search-with-icon-wrap">
+                  <i data-lucide="search" class="search-icon"></i>
+                  <input type="text" id="brandSearchInput" class="form-control" placeholder="Filter brand (e.g. Vivo, OnePlus)...">
+                </div>
+                <select id="serviceBrandSelect" class="form-control" required></select>
+              </div>
+
+              <!-- Model Search & Dropdown -->
+              <div class="form-group">
+                <label for="modelSearchInput">Search & Select Model <span class="req">*</span></label>
+                <div class="search-with-icon-wrap">
+                  <i data-lucide="search" class="search-icon"></i>
+                  <input type="text" id="modelSearchInput" class="form-control" placeholder="Filter model (e.g. Y20, S24, 15 Pro)...">
+                </div>
+                <select id="serviceModelSelect" class="form-control" required></select>
+              </div>
+            </div>
+
+            <!-- Manual Custom Model Entry Block (When customer toggles manual mode) -->
+            <div id="manualModelEntryBlock" style="display: none; background: #f0fdf4; border: 1.5px dashed #22c55e; border-radius: var(--radius-md); padding: 1.25rem; margin-bottom: 1.25rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                <span style="font-weight: 700; color: #15803d; font-size: 0.95rem; display: flex; align-items: center; gap: 0.4rem;">
+                  <i data-lucide="check-circle" style="width: 16px; height: 16px;"></i> Type Custom Mobile Details
+                </span>
+                <button type="button" class="btn-text" id="btnCancelManualModel" style="font-size: 0.8rem; color: #0284c7;">← Back to Brand List</button>
+              </div>
+              <div class="booking-form-grid" style="margin-bottom: 0;">
+                <div class="form-group">
+                  <label for="manualBrandInput">Phone Brand Name <span class="req">*</span></label>
+                  <input type="text" id="manualBrandInput" class="form-control" placeholder="e.g. Vivo, Asus, Honor, Sony">
+                </div>
+                <div class="form-group">
+                  <label for="manualModelInput">Exact Model Name / Number <span class="req">*</span></label>
+                  <input type="text" id="manualModelInput" class="form-control" placeholder="e.g. Vivo Y20 2021, ROG Phone 7, Magic 6 Pro">
+                </div>
+              </div>
+            </div>
+
+            <!-- Active Selected Device Banner -->
+            <div id="activeDeviceBanner" class="active-device-banner">
+              <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <div class="device-icon-box">
+                  <i data-lucide="smartphone"></i>
+                </div>
+                <div>
+                  <span style="font-size: 0.75rem; text-transform: uppercase; color: #166534; font-weight: 700;">Selected Device for Repair</span>
+                  <h4 id="activeDeviceTitle" style="margin: 0; font-size: 1.1rem; color: #475569; font-weight: 700;">Please select your brand & model above</h4>
+                </div>
+              </div>
+              <span class="badge-device-ok">
+                <i data-lucide="check-circle" style="width: 14px; height: 14px;"></i> Spares & Toolkits In Stock
+              </span>
+            </div>
+          </div>
+
+          <!-- Step 3: Various Repair & Service Options Grid -->
+          <div class="issue-selection-title">
+            <span style="font-weight: 700; color: var(--secondary);">Select Repair / Service Issues:</span>
+            <span style="font-size: 0.85rem; color: var(--text-muted);">Multiple selections allowed • Genuine parts with warranty</span>
+          </div>
+
+          <div class="issues-grid" id="serviceIssuesGrid">
+            <!-- Populated via JavaScript dynamically with all 13 services -->
+          </div>
+
+          <!-- Step 4: Device Protection Accessories Add-on for Selected Mobile -->
+          <div class="accessory-addons-section" id="deviceAddonsSection">
+            <div class="section-subheading-bar">
+              <div>
+                <h4 style="margin: 0; display: flex; align-items: center; gap: 0.5rem; color: var(--secondary); font-size: 1.05rem;">
+                  <i data-lucide="shield-check" style="color: #2563eb;"></i>
+                  <span>Protection Add-ons for <span id="addonTargetModelName" style="color: var(--primary);">Selected Mobile</span></span>
+                </h4>
+                <p style="margin: 0.2rem 0 0 0; font-size: 0.85rem; color: var(--text-muted);">
+                  Our technician will bring fresh sealed screen protection & back covers fitted during the doorstep visit.
+                </p>
+              </div>
+              <span class="badge-optional">Optional Add-ons</span>
+            </div>
+
+            <div class="addon-grid">
+              <!-- Tempered Glass Selection -->
+              <div class="addon-card">
+                <div class="addon-header">
+                  <i data-lucide="smartphone" style="color: #2563eb;"></i>
+                  <h5>🛡️ Tempered Glass</h5>
+                </div>
+                <select id="addonTemperedGlass" class="form-control" style="font-size: 0.875rem;">
+                  <option value="none" data-price="0" selected>No Tempered Glass (None)</option>
+                  <option value="11d-gorilla" data-price="199">11D Full Curved Edge Gorilla Glass (+₹199)</option>
+                  <option value="matte-privacy" data-price="299">Matte Anti-Glare Privacy Glass (+₹299)</option>
+                  <option value="uv-curved" data-price="399">UV Liquid Curved Glass (Flagships) (+₹399)</option>
+                </select>
+                <div class="addon-desc" id="temperedGlassDesc">No tempered glass protector added (optional).</div>
+              </div>
+
+              <!-- Protective Back Case Selection -->
+              <div class="addon-card">
+                <div class="addon-header">
+                  <i data-lucide="layers" style="color: #059669;"></i>
+                  <h5>📱 Protective Back Case</h5>
+                </div>
+                <select id="addonBackCase" class="form-control" style="font-size: 0.875rem;">
+                  <option value="none" data-price="0" selected>No Back Case (None)</option>
+                  <option value="airbag-clear" data-price="199">Transparent Airbag Anti-Drop Case (+₹199)</option>
+                  <option value="matte-silicone" data-price="299">Premium Matte Liquid Silicone Soft Case (+₹299)</option>
+                  <option value="rugged-armor" data-price="349">Military Heavy Duty Armor Kickstand Case (+₹349)</option>
+                  <option value="leather-luxury" data-price="399">Luxury Leather Texture Slim Cover (+₹399)</option>
+                </select>
+                <div class="addon-desc" id="backCaseDesc">No back case added (optional).</div>
+              </div>
+
+              <!-- Camera Lens Glass Protector -->
+              <div class="addon-card">
+                <div class="addon-header">
+                  <i data-lucide="camera" style="color: #d97706;"></i>
+                  <h5>📸 Camera Lens Protector</h5>
+                </div>
+                <select id="addonCameraLens" class="form-control" style="font-size: 0.875rem;">
+                  <option value="none" data-price="0" selected>No Lens Guard (None)</option>
+                  <option value="sapphire-ring" data-price="149">Metal Ring Sapphire Glass Lens Protector (+₹149)</option>
+                </select>
+                <div class="addon-desc" id="cameraLensDesc">No camera lens protector added (optional).</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 5: Customer Specific Requirement & Problem Details -->
+          <div class="custom-requirement-section">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.35rem;">
+              <label for="serviceCustomerRequirement" style="font-weight: 700; color: var(--secondary); display: flex; align-items: center; gap: 0.4rem; margin: 0;">
+                <i data-lucide="edit-3" style="color: #0891b2; width: 16px; height: 16px;"></i>
+                <span>Customer Specific Requirement & Custom Issue Details</span>
+              </label>
+              <span style="font-size: 0.75rem; color: var(--text-muted);">Click chips below or type your custom requirement</span>
+            </div>
+
+            <!-- Clickable Requirement Chips -->
+            <div class="requirement-chips" id="requirementChips">
+              <button type="button" class="req-chip" data-text="⚡ Need urgent 1-hour doorstep repair">⚡ Urgent 1-Hour Repair</button>
+              <button type="button" class="req-chip" data-text="🛡️ Need 100% Original OEM Display only">🛡️ Original OEM Display</button>
+              <button type="button" class="req-chip" data-text="🔒 Keep my phone data intact (No factory reset)">🔒 Preserve Phone Data</button>
+              <button type="button" class="req-chip" data-text="💧 Phone fell in water/liquid recently">💧 Water Dropped</button>
+              <button type="button" class="req-chip" data-text="🔋 Battery heating up & draining rapidly">🔋 Battery Draining Fast</button>
+              <button type="button" class="req-chip" data-text="📞 Please call 15 minutes before reaching">📞 Call Before Arriving</button>
+            </div>
+
+            <textarea id="serviceCustomerRequirement" class="form-control" rows="3" placeholder="Describe what is wrong with your phone, any specific parts preference (e.g. Original vs OEM), exact issue symptoms, or custom timing requests..."></textarea>
+          </div>
+
+          <!-- Step 6: Date, Time & Contact Info -->
+          <div class="booking-form-grid">
+            <div class="form-group">
+              <label for="serviceDate">Preferred Service Date <span class="req">*</span></label>
+              <input type="date" id="serviceDate" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="serviceTimeSlot">Preferred Time Slot <span class="req">*</span></label>
+              <select id="serviceTimeSlot" class="form-control" required>
+                <option value="10:00 AM - 12:00 PM">Morning: 10:00 AM - 12:00 PM</option>
+                <option value="12:00 PM - 02:00 PM" selected>Afternoon: 12:00 PM - 02:00 PM</option>
+                <option value="02:00 PM - 04:00 PM">Late Afternoon: 02:00 PM - 04:00 PM</option>
+                <option value="04:00 PM - 06:00 PM">Evening: 04:00 PM - 06:00 PM</option>
+                <option value="06:00 PM - 08:30 PM">Night: 06:00 PM - 08:30 PM</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="serviceCustomerName">Your Full Name <span class="req">*</span></label>
+              <input type="text" id="serviceCustomerName" class="form-control" placeholder="e.g. Ramesh Kumar" required>
+            </div>
+            <div class="form-group">
+              <label for="serviceCustomerPhone">Phone Number <span class="req">*</span></label>
+              <input type="tel" id="serviceCustomerPhone" class="form-control" placeholder="e.g. 9443289258" required>
+            </div>
+
+            <div class="form-group">
+              <label for="serviceCustomerEmail">Email Address (Optional)</label>
+              <input type="email" id="serviceCustomerEmail" class="form-control" placeholder="e.g. name@gmail.com">
+            </div>
+            <div class="form-group" style="display: none;">
+              <!-- Backwards compatibility hidden field -->
+              <input type="text" id="serviceNotes">
+            </div>
+          </div>
+
+          <!-- Doorstep Address Field (Shown when Doorstep Service is chosen) -->
+          <div id="doorstepAddressBlock" class="doorstep-address-box">
+            <h5 style="font-size: 0.95rem; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.4rem; color: #0f172a;">
+              <i data-lucide="map-pin" style="color: #059669; width: 18px; height: 18px;"></i>
+              <span>Doorstep Visit Address Details (Where should technician arrive?)</span>
+            </h5>
+            <div class="booking-form-grid" style="margin-bottom: 0;">
+              <div class="form-group">
+                <label for="doorstepFullAddress">Flat / House No., Street, Area & Landmark <span class="req">*</span></label>
+                <input type="text" id="doorstepFullAddress" class="form-control" placeholder="e.g. 4B, Sky Residency, Velappanchavadi, Poonamallee High Road, Chennai">
+              </div>
+              <div class="form-group">
+                <label for="doorstepPincode">Area Pincode <span class="req">*</span></label>
+                <input type="text" id="doorstepPincode" class="form-control" placeholder="e.g. 600077" value="600077">
+              </div>
+            </div>
+          </div>
+
+          <!-- Summary & Confirm Bar -->
+          <div class="booking-summary-bar" style="margin-top: 1.5rem;">
+            <div class="summary-cost-meta">
+              <p id="estimatedCostBreakdown">Services selected • Pricing subject to inspection & admin quote</p>
+              <h4 id="estimatedCostDisplay">Price on Inspection / Admin Quote</h4>
+            </div>
+
+            <button type="submit" class="btn-confirm-service">
+              <i data-lucide="calendar-check"></i>
+              <span>Confirm & Pre-Book Service</span>
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       Shop Inventory & Doorstep Ordering Section
+       ======================================================================= -->
+  <section class="shop-inventory-section" id="shop-stocks">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Live Shop Inventory</span>
+        <h2>Shop In-Store Stocks, Delivered to Your Doorstep</h2>
+        <p>Order certified smartphones & genuine accessories. Express 2-hour doorstep delivery.</p>
+      </div>
+
+      <!-- Filter & Search Bar -->
+      <div class="shop-filter-bar">
+        <div class="category-pills-list">
+          <button class="cat-pill-btn active" data-category="all">All Items</button>
+          <button class="cat-pill-btn" data-category="Smartphones">Smartphones</button>
+          <button class="cat-pill-btn" data-category="Refurbished">Certified Refurbished</button>
+          <button class="cat-pill-btn" data-category="Accessories">Accessories</button>
+          <button class="cat-pill-btn" data-category="Chargers">Fast Chargers</button>
+          <button class="cat-pill-btn" data-category="Audio">Earbuds & Audio</button>
+        </div>
+
+        <div class="shop-search-box">
+          <i data-lucide="search" class="shop-search-icon" style="width: 16px; height: 16px;"></i>
+          <input type="text" id="shopSearchInput" placeholder="Search phone, charger, brand...">
+        </div>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="products-grid" id="productsGrid">
+        <!-- Rendered dynamically from /api/products -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       Live Status Tracker (Check Booking or Order)
+       ======================================================================= -->
+  <section class="live-tracker-section" id="track-status">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Real-Time Tracker</span>
+        <h2>Track Your Service Booking or Shop Order</h2>
+        <p>Check the live status of your phone repair, technician arrival, or doorstep product delivery.</p>
+      </div>
+
+      <div class="tracker-container-card">
+        <form id="liveTrackerForm" class="tracker-search-bar">
+          <input type="text" id="trackerSearchInput" class="tracker-input" placeholder="Enter Booking ID (e.g. YM-SRV-9041), Order ID (e.g. YM-ORD-8821), or Mobile Number" required>
+          <button type="submit" class="btn-track-submit">
+            <i data-lucide="search"></i>
+            <span>Track Status</span>
+          </button>
+        </form>
+
+        <div class="sample-ids-hint">
+          Try sample tracking codes:
+          <span class="sample-id-pill">YM-SRV-9041</span> (Doorstep Screen Fix),
+          <span class="sample-id-pill">YM-ORD-8821</span> (Doorstep Delivery Order)
+        </div>
+
+        <!-- Result Container -->
+        <div class="tracker-result-card" id="trackerResultCard">
+          <div id="trackerResultContent">
+            <!-- Injected via JavaScript -->
+          </div>
+        </div>
+
+        <!-- Not Found Message -->
+        <div id="trackerNotFound" style="display: none; text-align: center; padding: 2rem; background: white; border-radius: var(--radius-lg); border: 1px dashed var(--border);">
+          <i data-lucide="search-x" style="width: 42px; height: 42px; color: #ef4444; margin: 0 auto 0.75rem auto;"></i>
+          <h4>No Booking or Order Found</h4>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">Please double check your reference ID or phone number. You can also contact our support team on WhatsApp.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       Why Choose Yuva Mobiles & Guarantees
+       ======================================================================= -->
+  <section class="features-guarantee-section" id="doorstep-features">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">The Yuva Mobiles Promise</span>
+        <h2>Why Thousands Trust Yuva Mobiles</h2>
+        <p>We blend the reliability of an established neighborhood store with the convenience of on-demand doorstep service.</p>
+      </div>
+
+      <div class="guarantee-grid">
+        <div class="guarantee-box">
+          <div class="guarantee-icon">
+            <i data-lucide="shield-check"></i>
+          </div>
+          <h4>100% Genuine Parts</h4>
+          <p>We source certified displays, OEM batteries, and authentic components with manufacturer serials.</p>
+        </div>
+
+        <div class="guarantee-box">
+          <div class="guarantee-icon" style="background: rgba(16, 185, 129, 0.12); color: #059669;">
+            <i data-lucide="award"></i>
+          </div>
+          <h4>Official Warranty</h4>
+          <p>Every screen and battery replacement comes with an official digital warranty card and GST invoice.</p>
+        </div>
+
+        <div class="guarantee-box">
+          <div class="guarantee-icon" style="background: rgba(6, 182, 212, 0.12); color: #0891b2;">
+            <i data-lucide="eye"></i>
+          </div>
+          <h4>Live Transparent Repair</h4>
+          <p>Technician repairs your smartphone right in front of you at your doorstep. Zero risk of data tampering.</p>
+        </div>
+
+        <div class="guarantee-box">
+          <div class="guarantee-icon" style="background: rgba(245, 158, 11, 0.12); color: #d97706;">
+            <i data-lucide="wallet"></i>
+          </div>
+          <h4>No Fix - No Fee Policy</h4>
+          <p>If our technician cannot resolve your handset issue, you are charged zero diagnosis fee. Complete peace of mind.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       Customer Testimonials
+       ======================================================================= -->
+  <section class="testimonials-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Customer Love</span>
+        <h2>What Our Customers Say</h2>
+        <p>Real experiences from people who got their phones fixed and ordered stocks from Yuva Mobiles.</p>
+      </div>
+
+      <div class="testimonials-grid" id="testimonialsGrid">
+        <!-- Rendered by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       Store Location & Map Preview Section
+       ======================================================================= -->
+  <section class="store-contact-section" id="store-location">
+    <div class="container">
+      <div class="contact-layout-grid">
+        <div class="store-info-panel">
+          <span class="section-tag">Verified Google Location</span>
+          <h3 id="storeTitleHeading">Yuva Mobile Repair & Gadget Hub</h3>
+          <p class="sub-lead">Walk into our store to check live gadget models, get micro-soldering chip repairs, or experience our premium accessories workbench.</p>
+
+          <div class="store-detail-rows">
+            <div class="detail-row">
+              <div class="detail-icon-circle">
+                <i data-lucide="map-pin"></i>
+              </div>
+              <div class="detail-text">
+                <h5>Shop Address</h5>
+                <p id="storeAddressDisplay">Maccano Estate, Velappanchavadi, Poonamallee High Road, Chennai, Tamil Nadu - 600077</p>
+              </div>
+            </div>
+
+            <div class="detail-row">
+              <div class="detail-icon-circle">
+                <i data-lucide="clock"></i>
+              </div>
+              <div class="detail-text">
+                <h5>Store Working Hours</h5>
+                <p id="storeTimingDisplay">Monday to Sunday: 9:30 AM to 9:30 PM (Open 7 Days a week)</p>
+              </div>
+            </div>
+
+            <div class="detail-row">
+              <div class="detail-icon-circle">
+                <i data-lucide="phone"></i>
+              </div>
+              <div class="detail-text">
+                <h5>Customer Care & Booking Hotline</h5>
+                <p><a href="tel:+919443289258" style="color: var(--primary); font-weight: 700;" id="contactPhoneDisplay">+91 94432 89258</a></p>
+              </div>
+            </div>
+
+            <div class="detail-row">
+              <div class="detail-icon-circle">
+                <i data-lucide="mail"></i>
+              </div>
+              <div class="detail-text">
+                <h5>Email Support</h5>
+                <p id="contactEmailDisplay">yuvamobiles02@gmail.com</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Store Map Card with Direct Google Maps Link -->
+        <div class="store-map-card">
+          <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?w=800&auto=format&fit=crop&q=80" alt="Map Location" class="map-bg-img">
+          <div class="map-card-overlay">
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+              <span style="background: #2563eb; color: white; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700;">GOOGLE MAPS LINK</span>
+              <span style="color: #34d399; font-size: 0.8rem; font-weight: 600;">✓ Verified Store Pin</span>
+            </div>
+            <h4>Yuva Mobile Repair</h4>
+            <p>Direct official map route from Google Maps share link.</p>
+            <a href="https://share.google/tgVATA9iNxbfaAJUW" target="_blank" class="btn-get-directions" id="btnStoreMapLink">
+              <i data-lucide="navigation"></i>
+              <span>Open in Google Maps (share.google)</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       Frequently Asked Questions (FAQ)
+       ======================================================================= -->
+  <section class="faq-section" id="faqs">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Got Questions?</span>
+        <h2>Frequently Asked Questions</h2>
+        <p>Everything you need to know about our doorstep repair process, store stocks, warranty, and payment options.</p>
+      </div>
+
+      <div class="faq-container" id="faqContainer">
+        <!-- Rendered by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       Footer
+       ======================================================================= -->
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-top-grid">
+        <div class="footer-brand">
+          <h3>
+            <img src="assets/images/yuva-logo.jpg" alt="Logo" style="width: 32px; height: 32px; border-radius: 8px; display: inline-block;">
+            <span id="footerBrandTitle">YUVA MOBILES</span>
+          </h3>
+          <p>
+            Chennai & Velappanchavadi's premier destination for fast doorstep mobile services, screen replacements, certified battery care, and real-time store stock delivery.
+          </p>
+          <div style="font-size: 0.8rem; color: #64748b;" id="footerTagline">
+            "Premium Quality • Best Price • Trusted Service"
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Repair Services</h4>
+          <ul class="footer-links">
+            <li><a href="#service-booking">Screen Replacement</a></li>
+            <li><a href="#service-booking">Battery Health Fix</a></li>
+            <li><a href="#service-booking">Charging Port & Audio</a></li>
+            <li><a href="#service-booking">Camera Lens & Sensor</a></li>
+            <li><a href="#service-booking">Water Damage Ultrasonic Care</a></li>
+            <li><a href="#service-booking">Motherboard Chip Repair</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Store Stock</h4>
+          <ul class="footer-links">
+            <li><a href="#shop-stocks">Apple iPhones</a></li>
+            <li><a href="#shop-stocks">Samsung Galaxy Flagships</a></li>
+            <li><a href="#shop-stocks">OnePlus & Nothing Mobiles</a></li>
+            <li><a href="#shop-stocks">Certified Pre-Owned Phones</a></li>
+            <li><a href="#shop-stocks">65W GaN Fast Chargers</a></li>
+            <li><a href="#shop-stocks">MagSafe Powerbanks</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Store Details & Login</h4>
+          <ul class="footer-links">
+            <li><a href="https://share.google/tgVATA9iNxbfaAJUW" target="_blank" id="footerMapLink">Google Maps Location 📍</a></li>
+            <li><a href="tel:+919443289258" id="footerPhoneLink">+91 94432 89258</a></li>
+            <li><a href="#track-status">Live Tracking System</a></li>
+            <li><a href="javascript:void(0)" onclick="openAuthModal()">Customer / Admin Login</a></li>
+            <li><a href="https://wa.me/919443289258" target="_blank" id="footerWhatsAppLink">WhatsApp Yuva Support</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 Yuva Mobiles. All rights reserved. Built with precision for our valued customers.</div>
+        <div style="display: flex; gap: 1.5rem;">
+          <a href="#home">Back to Top ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       Auth Modal (Login & Register for Customer and Admin)
+       ======================================================================= -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal-content" style="max-width: 480px;">
+      <div class="modal-header">
+        <h4 id="authModalTitle">Account Access</h4>
+        <button class="btn-close-drawer" onclick="closeModal('authModal')">
+          <i data-lucide="x" style="width: 18px; height: 18px;"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="auth-tabs-row">
+          <button class="tab-btn active" id="tabLoginBtn" onclick="switchAuthTab('login')">Sign In</button>
+          <button class="tab-btn" id="tabRegisterBtn" onclick="switchAuthTab('register')">New Customer Register</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" class="form-control" placeholder="admin@yuvamobiles.com or customer@gmail.com" required>
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" required>
+          </div>
+
+          <div style="background: #f1f5f9; padding: 0.75rem; border-radius: var(--radius-sm); font-size: 0.78rem; margin-bottom: 1.25rem;">
+            <strong>Demo Credentials:</strong><br>
+            • Admin: <code>admin@yuvamobiles.com</code> / <code>admin123</code><br>
+            • Customer: <code>customer@gmail.com</code> / <code>customer123</code>
+          </div>
+
+          <button type="submit" class="btn-checkout-doorstep" style="width: 100%;">
+            <i data-lucide="log-in"></i> Sign In to Account
+          </button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="registerForm" style="display: none;">
+          <div class="form-group">
+            <label for="regName">Full Name <span class="req">*</span></label>
+            <input type="text" id="regName" class="form-control" placeholder="e.g. Anand" required>
+          </div>
+          <div class="form-group">
+            <label for="regPhone">Phone Number <span class="req">*</span></label>
+            <input type="tel" id="regPhone" class="form-control" placeholder="e.g. 9842100000" required>
+          </div>
+          <div class="form-group">
+            <label for="regEmail">Email Address <span class="req">*</span></label>
+            <input type="email" id="regEmail" class="form-control" placeholder="e.g. anand@gmail.com" required>
+          </div>
+          <div class="form-group">
+            <label for="regPassword">Password (Min 6 chars) <span class="req">*</span></label>
+            <input type="password" id="regPassword" class="form-control" minlength="6" placeholder="••••••••" required>
+          </div>
+          <div class="form-group">
+            <label for="regAddress">Default Doorstep Address</label>
+            <input type="text" id="regAddress" class="form-control" placeholder="Flat, Street, Area in Velappanchavadi / Chennai">
+          </div>
+
+          <button type="submit" class="btn-checkout-doorstep" style="width: 100%; margin-top: 1rem;">
+            <i data-lucide="user-plus"></i> Create Customer Account
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       Customer Dashboard Modal
+       ======================================================================= -->
+  <div class="modal-overlay" id="customerDashboardModal">
+    <div class="modal-content" style="max-width: 750px;">
+      <div class="modal-header">
+        <div>
+          <h4>Customer Account</h4>
+          <span style="font-size: 0.8rem; color: var(--text-muted);" id="custDashUserMeta">Logged in</span>
+        </div>
+        <div style="display: flex; gap: 0.5rem;">
+          <button class="btn-stock-save" style="background: #ef4444;" onclick="logoutUser()">Logout</button>
+          <button class="btn-close-drawer" onclick="closeModal('customerDashboardModal')">
+            <i data-lucide="x" style="width: 18px; height: 18px;"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="admin-tabs-row">
+          <button class="tab-btn active" id="tabCustBookingsBtn" onclick="switchCustTab('bookings')">My Service Pre-Bookings</button>
+          <button class="tab-btn" id="tabCustOrdersBtn" onclick="switchCustTab('orders')">My Doorstep Orders</button>
+        </div>
+
+        <div id="custBookingsList"></div>
+        <div id="custOrdersList" style="display: none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       Admin Management Portal Modal (Complete Full Access)
+       ======================================================================= -->
+  <div class="modal-overlay" id="adminPortalModal">
+    <div class="modal-content admin-modal-content">
+      <div class="modal-header" style="background: #0f172a; color: white;">
+        <div>
+          <h4 style="color: white; display: flex; align-items: center; gap: 0.5rem;">
+            <i data-lucide="shield" style="color: #38bdf8;"></i>
+            <span>Yuva Mobiles - Full Admin Access Portal</span>
+          </h4>
+          <span style="font-size: 0.8rem; color: #94a3b8;">Full Control: Stock Pricing, Mobile Parts & Repair Pricing, Store Details & Orders</span>
+        </div>
+        <div style="display: flex; gap: 0.75rem;">
+          <button class="btn-stock-save" style="background: #ef4444;" onclick="logoutUser()">Logout</button>
+          <button class="btn-close-drawer" style="background: rgba(255, 255, 255, 0.1); color: white;" onclick="closeModal('adminPortalModal')">
+            <i data-lucide="x" style="width: 18px; height: 18px;"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-body" style="flex-grow: 1; overflow-y: auto;">
+        <!-- Admin Navigation Tabs (Vyapar Style) -->
+        <div class="admin-tabs-row" style="flex-wrap: wrap;">
+          <button class="tab-btn active" id="tabAdminOverview" onclick="switchAdminTab('overview')">📱 Vyapar Dashboard</button>
+          <button class="tab-btn" id="tabAdminSales" onclick="switchAdminTab('sales')">🧾 Billing & Sales (POS)</button>
+          <button class="tab-btn" id="tabAdminPurchases" onclick="switchAdminTab('purchases')">📥 Purchases & Inward</button>
+          <button class="tab-btn" id="tabAdminExpenses" onclick="switchAdminTab('expenses')">💸 Operating Expenses</button>
+          <button class="tab-btn" id="tabAdminStock" onclick="switchAdminTab('stock')">📦 Items & Inventory</button>
+          <button class="tab-btn" id="tabAdminServices" onclick="switchAdminTab('services')">🔧 Repair Services</button>
+          <button class="tab-btn" id="tabAdminBookings" onclick="switchAdminTab('bookings')">🛠️ Bookings</button>
+          <button class="tab-btn" id="tabAdminOrders" onclick="switchAdminTab('orders')">🚚 Doorstep Orders</button>
+          <button class="tab-btn" id="tabAdminCustomers" onclick="switchAdminTab('customers')">👥 Parties</button>
+          <button class="tab-btn" id="tabAdminSettings" onclick="switchAdminTab('settings')">⚙️ Settings</button>
+        </div>
+
+        <!-- 1. Vyapar-Style Mobile & Desktop Dashboard (Matches User Screenshots) -->
+        <div id="adminTabOverview">
+          <div class="vyapar-app-container">
+            <!-- Vyapar Top Bar -->
+            <div class="vyapar-app-header">
+              <div class="vyapar-app-header-left">
+                <div class="vyapar-app-logo-badge">
+                  <img src="assets/images/yuva-logo.jpg" alt="Yuva">
+                </div>
+                <div>
+                  <div class="vyapar-app-brand-title">YUVA Mobiles</div>
+                  <div style="font-size: 0.72rem; color: #64748b;">Billing & Accounting Portal</div>
+                </div>
+              </div>
+              <div class="vyapar-app-header-right">
+                <span class="vyapar-devices-pill">
+                  <i data-lucide="link-2" style="width: 12px; height: 12px;"></i>
+                  <span>2 devices</span>
+                </span>
+                <button class="vyapar-icon-btn" title="Notifications" onclick="showToast('No unread notifications.', 'info')">
+                  <i data-lucide="bell" style="width: 18px; height: 18px;"></i>
+                </button>
+                <button class="vyapar-icon-btn" title="Shop Settings" onclick="switchAdminTab('settings')">
+                  <i data-lucide="settings" style="width: 18px; height: 18px;"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Quick Action Bar -->
+            <div style="padding: 0.75rem 1.15rem 0; display: flex; gap: 0.65rem; flex-wrap: wrap;">
+              <button class="btn-pos-action btn-pos-primary" onclick="openNewSaleModal()" style="font-size: 0.8rem; padding: 0.45rem 0.85rem;">
+                <i data-lucide="plus-circle" style="width: 14px; height: 14px;"></i> + Create New Bill (POS)
+              </button>
+              <button class="btn-pos-action btn-pos-inward" onclick="openNewPurchaseModal()" style="font-size: 0.8rem; padding: 0.45rem 0.85rem;">
+                <i data-lucide="package-plus" style="width: 14px; height: 14px;"></i> + Record Purchase
+              </button>
+              <button class="btn-pos-action btn-pos-expense" onclick="openNewExpenseModal()" style="font-size: 0.8rem; padding: 0.45rem 0.85rem;">
+                <i data-lucide="file-minus" style="width: 14px; height: 14px;"></i> + Add Expense
+              </button>
+              <button class="btn-pos-action" style="background: white; border: 1px solid #cbd5e1; color: #1e293b; font-size: 0.8rem; padding: 0.45rem 0.85rem;" onclick="openVyaparReportsModal()">
+                <i data-lucide="file-text" style="width: 14px; height: 14px;"></i> All Reports
+              </button>
+            </div>
+
+            <!-- Vyapar Body Content -->
+            <div class="vyapar-app-body">
+              <!-- Dual Cards: You'll Get / You'll Give (Exact Vyapar Screenshot 1) -->
+              <div class="vyapar-dual-cards">
+                <div class="vyapar-get-card">
+                  <div class="vyapar-get-header">
+                    <span class="vyapar-pill-green">↙</span>
+                    <span>You'll Get</span>
+                  </div>
+                  <div class="vyapar-card-amount" id="vyaparYouGet" style="color: #059669;">₹ 2,001.0</div>
+                </div>
+                <div class="vyapar-get-card">
+                  <div class="vyapar-get-header">
+                    <span class="vyapar-pill-red">↗</span>
+                    <span>You'll Give</span>
+                  </div>
+                  <div class="vyapar-card-amount" id="vyaparYouGive" style="color: #dc2626;">₹ 0.0</div>
+                </div>
+              </div>
+
+              <!-- Your Sale Overview (Nov) with Trend Curve (Screenshot 1) -->
+              <div class="vyapar-overview-card">
+                <div class="vyapar-overview-head">
+                  <span class="vyapar-overview-title">Your Sale Overview (<span class="current-month-label">Nov</span>)</span>
+                </div>
+                <div class="vyapar-sales-metric-center">
+                  <div class="vyapar-metric-label">Total Sale</div>
+                  <div class="vyapar-metric-value-huge" id="vyaparMonthSale">₹ 0.0</div>
+                  <div class="vyapar-trend-pill" id="vyaparSaleTrend">
+                    <span>↓</span> <span>100% Decline This Month</span>
+                  </div>
+                </div>
+
+                <!-- Interactive SVG Trend Graph (Sept -> Oct -> Nov) -->
+                <div class="vyapar-chart-container">
+                  <svg width="100%" height="100" viewBox="0 0 320 100" preserveAspectRatio="none">
+                    <defs>
+                      <linearGradient id="chartGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/>
+                        <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.0"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M 10,70 L 160,20 L 310,75 L 310,95 L 10,95 Z" fill="url(#chartGradient)"/>
+                    <path d="M 10,70 L 160,20 L 310,75" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle cx="10" cy="70" r="3.5" fill="#0284c7"/>
+                    <circle cx="160" cy="20" r="4.5" fill="#0284c7"/>
+                    <circle cx="310" cy="75" r="3.5" fill="#0284c7"/>
+                    <line x1="10" y1="95" x2="310" y2="95" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+                  </svg>
+                  <div class="vyapar-chart-labels">
+                    <span>Sept</span>
+                    <span>Oct</span>
+                    <span>Nov</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Side-by-Side Monthly Summary Cards -->
+              <div class="vyapar-dual-cards">
+                <div class="vyapar-get-card">
+                  <div class="vyapar-get-header" style="color: #64748b;">
+                    <span>Purchases (<span class="current-month-label">Nov</span>)</span>
+                  </div>
+                  <div class="vyapar-card-amount" id="vyaparMonthPurchases">₹ 0.0</div>
+                </div>
+                <div class="vyapar-get-card">
+                  <div class="vyapar-get-header" style="color: #64748b;">
+                    <span>Expenses (<span class="current-month-label">Nov</span>)</span>
+                  </div>
+                  <div class="vyapar-card-amount" id="vyaparMonthExpenses">₹ 0.0</div>
+                </div>
+              </div>
+
+              <!-- Most Used Reports (Screenshot 1 & 4) -->
+              <div class="vyapar-reports-card">
+                <div class="vyapar-card-top-row">
+                  <span class="vyapar-section-title">Most Used Reports</span>
+                  <a href="javascript:void(0)" class="vyapar-see-all-link" onclick="openVyaparReportsModal()">See All</a>
+                </div>
+                <div class="vyapar-reports-grid">
+                  <button type="button" class="vyapar-report-item" onclick="switchAdminTab('sales')">
+                    <div class="vyapar-report-icon-box">
+                      <i data-lucide="file-check-2" style="width: 22px; height: 22px;"></i>
+                    </div>
+                    <span class="vyapar-report-label">Sales</span>
+                  </button>
+                  <button type="button" class="vyapar-report-item" onclick="switchAdminTab('purchases')">
+                    <div class="vyapar-report-icon-box">
+                      <i data-lucide="package-search" style="width: 22px; height: 22px;"></i>
+                    </div>
+                    <span class="vyapar-report-label">Purchases</span>
+                  </button>
+                  <button type="button" class="vyapar-report-item" onclick="openVyaparReport('Balance Sheet')">
+                    <div class="vyapar-report-icon-box" style="background: #fdf2f8; color: #db2777;">
+                      <i data-lucide="scale" style="width: 22px; height: 22px;"></i>
+                      <span class="vyapar-crown-badge">👑</span>
+                    </div>
+                    <span class="vyapar-report-label">Bal. Sheet</span>
+                  </button>
+                  <button type="button" class="vyapar-report-item" onclick="openVyaparReport('Profit & Loss')">
+                    <div class="vyapar-report-icon-box" style="background: #eff6ff; color: #2563eb;">
+                      <i data-lucide="trending-up" style="width: 22px; height: 22px;"></i>
+                    </div>
+                    <span class="vyapar-report-label">Profit & Loss</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Cash & Bank Card (Screenshot 3) -->
+              <div class="vyapar-cashbank-card">
+                <div class="vyapar-card-top-row">
+                  <span class="vyapar-section-title">Cash & Bank</span>
+                </div>
+                <div class="vyapar-bank-dual">
+                  <div class="vyapar-bank-subcard">
+                    <div style="font-size: 0.75rem; color: #64748b;">Bank Balance</div>
+                    <div style="font-size: 1.15rem; font-weight: 800; color: #dc2626;" id="vyaparBankBal">- ₹ 2,100.0</div>
+                  </div>
+                  <div class="vyapar-bank-subcard">
+                    <div style="font-size: 0.75rem; color: #64748b;">Cash In-Hand</div>
+                    <div style="font-size: 1.15rem; font-weight: 800; color: #0f172a;" id="vyaparCashInHand">₹ 0.0</div>
+                  </div>
+                </div>
+                <div class="vyapar-bank-list-title">List of Accounts</div>
+                <div class="vyapar-bank-row">
+                  <span>City Union Bank</span>
+                  <strong style="color: #059669;">₹ 0.0</strong>
+                </div>
+                <div class="vyapar-bank-row">
+                  <span>Bank Of Baroda</span>
+                  <strong style="color: #dc2626;">- ₹ 2,100.0</strong>
+                </div>
+              </div>
+
+              <!-- Inventory Card (Screenshot 3) -->
+              <div class="vyapar-inventory-card">
+                <div class="vyapar-card-top-row">
+                  <span class="vyapar-section-title">Inventory</span>
+                  <a href="javascript:void(0)" class="vyapar-see-all-link" onclick="switchAdminTab('stock')">See All</a>
+                </div>
+                <div class="vyapar-bank-dual">
+                  <div class="vyapar-bank-subcard">
+                    <div style="font-size: 0.75rem; color: #64748b;">Stock Value</div>
+                    <div style="font-size: 1.25rem; font-weight: 800; color: #059669;" id="vyaparStockValue">₹ 8,370.0</div>
+                  </div>
+                  <div class="vyapar-bank-subcard">
+                    <div style="font-size: 0.75rem; color: #64748b;">No. of Items</div>
+                    <div style="font-size: 1.25rem; font-weight: 800; color: #0f172a;" id="vyaparItemCount">31</div>
+                  </div>
+                </div>
+                <div class="vyapar-low-stock-accordion">
+                  <div style="font-size: 0.8rem; font-weight: 700; color: #0284c7; display: flex; justify-content: space-between; margin-bottom: 0.4rem; cursor: pointer;" onclick="switchAdminTab('stock')">
+                    <span>Low Stock Items (<span id="vyaparLowStockCount">20</span>)</span>
+                    <span>&gt;</span>
+                  </div>
+                  <div id="vyaparLowStockItemsList">
+                    <div class="vyapar-low-stock-row"><span>Airpods pro</span> <strong>0.0</strong></div>
+                    <div class="vyapar-low-stock-row"><span>Display connector</span> <strong>0.0</strong></div>
+                    <div class="vyapar-low-stock-row"><span>Ipacky case</span> <strong>0.0</strong></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Open Sale Transactions (Screenshot 3) -->
+              <div class="vyapar-inventory-card">
+                <div class="vyapar-card-top-row">
+                  <span class="vyapar-section-title">Open Sale Transactions</span>
+                  <a href="javascript:void(0)" class="vyapar-see-all-link" onclick="switchAdminTab('orders')">See All</a>
+                </div>
+                <div class="vyapar-bank-dual">
+                  <div class="vyapar-bank-subcard">
+                    <div style="font-size: 0.75rem; color: #64748b;">Open Sale Orders</div>
+                    <div style="font-size: 1.25rem; font-weight: 800; color: #0f172a;" id="vyaparOpenOrders">1</div>
+                  </div>
+                  <div class="vyapar-bank-subcard">
+                    <div style="font-size: 0.75rem; color: #64748b;">Order Amount</div>
+                    <div style="font-size: 1.25rem; font-weight: 800; color: #059669;" id="vyaparOpenOrdersAmt">₹ 1,600.0</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Vyapar Bottom App Navigation Bar (Screenshots 1, 3, 4) -->
+            <div class="vyapar-bottom-nav">
+              <button class="vyapar-nav-tab active" onclick="switchAdminTab('overview')">
+                <i data-lucide="home" style="width: 18px; height: 18px;"></i>
+                <span>HOME</span>
+              </button>
+              <button class="vyapar-nav-tab" onclick="switchAdminTab('overview')">
+                <i data-lucide="bar-chart-2" style="width: 18px; height: 18px;"></i>
+                <span>DASHBOARD</span>
+              </button>
+              <button class="vyapar-nav-tab" onclick="switchAdminTab('stock')">
+                <i data-lucide="package" style="width: 18px; height: 18px;"></i>
+                <span>ITEMS</span>
+              </button>
+              <button class="vyapar-nav-tab" onclick="switchAdminTab('sales')">
+                <i data-lucide="receipt" style="width: 18px; height: 18px;"></i>
+                <span>BILLING</span>
+              </button>
+              <button class="vyapar-nav-tab" onclick="openVyaparReportsModal()">
+                <i data-lucide="menu" style="width: 18px; height: 18px;"></i>
+                <span>MENU</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1B. NEW: In-Store Sales & Billing (POS) Tab -->
+        <div id="adminTabSales" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
+            <div>
+              <h5 style="margin-bottom: 0.2rem;">In-Store Sales & WhatsApp Billing (POS)</h5>
+              <span style="font-size: 0.8rem; color: var(--text-muted);">Create retail bills, automatically decrement store stock, and send bills instantly to customer WhatsApp!</span>
+            </div>
+            <button class="btn-pos-action btn-pos-primary" onclick="openNewSaleModal()">
+              <i data-lucide="plus-circle" style="width: 14px; height: 14px;"></i> + Create New Sale / Bill
+            </button>
+          </div>
+
+          <div class="admin-table-container">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Invoice ID</th>
+                  <th>Date & Time</th>
+                  <th>Customer Name</th>
+                  <th>WhatsApp Phone</th>
+                  <th>Items Sold</th>
+                  <th>Payment</th>
+                  <th>Net Total (₹)</th>
+                  <th>Send WhatsApp Bill</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminSalesTableBody">
+                <!-- Injected via JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 1C. NEW: Purchases & Stock Inward Tab -->
+        <div id="adminTabPurchases" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
+            <div>
+              <h5 style="margin-bottom: 0.2rem;">Purchases & Stock Inward (Auto-Restock)</h5>
+              <span style="font-size: 0.8rem; color: var(--text-muted);">Record incoming items from suppliers. Store shelves automatically increase stock and update retail price.</span>
+            </div>
+            <button class="btn-pos-action btn-pos-inward" onclick="openNewPurchaseModal()">
+              <i data-lucide="package-check" style="width: 14px; height: 14px;"></i> + Inward Stock / Purchase
+            </button>
+          </div>
+
+          <div class="admin-table-container">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Purchase ID</th>
+                  <th>Date</th>
+                  <th>Supplier Name</th>
+                  <th>Invoice No</th>
+                  <th>Inward Items & Qty</th>
+                  <th>Total Cost (₹)</th>
+                  <th>Payment Mode & Bank</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminPurchasesTableBody">
+                <!-- Injected via JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 1D. NEW: Operating Expenses Tab -->
+        <div id="adminTabExpenses" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
+            <div>
+              <h5 style="margin-bottom: 0.2rem;">Shop Operating Expenses Tracker</h5>
+              <span style="font-size: 0.8rem; color: var(--text-muted);">Record rent, electricity, salaries, tools, and marketing expenses to get real-time net profits.</span>
+            </div>
+            <button class="btn-pos-action btn-pos-expense" onclick="openNewExpenseModal()">
+              <i data-lucide="file-minus" style="width: 14px; height: 14px;"></i> + Log Expense Entry
+            </button>
+          </div>
+
+          <div class="admin-table-container">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Date</th>
+                  <th>Expense Title</th>
+                  <th>Category</th>
+                  <th>Amount (₹)</th>
+                  <th>Paid Via</th>
+                  <th>Notes</th>
+                  <th>Delete</th>
+                </tr>
+              </thead>
+              <tbody id="adminExpensesTableBody">
+                <!-- Injected via JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 2. Stock & Pricing Management Tab -->
+        <div id="adminTabStock" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
+            <div>
+              <h5 style="margin-bottom: 0.2rem;">Store Inventory & Stock Price Manager</h5>
+              <span style="font-size: 0.8rem; color: var(--text-muted);">Admin can fix/change prices, update stock levels, or delete stock items anytime.</span>
+            </div>
+            <button class="btn-stock-save" onclick="openAddProductModal()">+ Add New Stock Item</button>
+          </div>
+
+          <div class="admin-table-container">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Product / Stock</th>
+                  <th>Category</th>
+                  <th>Price (₹) <span style="color: var(--primary); font-size: 0.75rem;">(Edit & Save)</span></th>
+                  <th>Current Stock</th>
+                  <th>Status</th>
+                  <th>Save Changes</th>
+                  <th>Delete</th>
+                </tr>
+              </thead>
+              <tbody id="adminInventoryTableBody">
+                <!-- Injected via JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3. Mobile Parts & Repair Service Pricing Tab -->
+        <div id="adminTabServices" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
+            <div>
+              <h5 style="margin-bottom: 0.2rem;">Mobile Parts & Repair Service Portal Pricing</h5>
+              <span style="font-size: 0.8rem; color: var(--text-muted);">Admin can fix the price of each mobile part/service, change warranty terms, and add new services.</span>
+            </div>
+            <button class="btn-stock-save" onclick="openAddServiceModal()">+ Add New Service / Part</button>
+          </div>
+
+          <div class="admin-table-container">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Part / Repair Service</th>
+                  <th>Category</th>
+                  <th>Repair Time</th>
+                  <th>Warranty</th>
+                  <th>Fixed Price (₹) <span style="color: var(--primary); font-size: 0.75rem;">(Fix Rate)</span></th>
+                  <th>Save</th>
+                  <th>Delete</th>
+                </tr>
+              </thead>
+              <tbody id="adminServicesTableBody">
+                <!-- Injected via JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4. Service Bookings Tab -->
+        <div id="adminTabBookings" style="display: none;">
+          <h5 style="margin-bottom: 1rem;">All Customer Service Pre-Bookings</h5>
+          <div class="admin-table-container">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Customer</th>
+                  <th>Type</th>
+                  <th>Device / Issue</th>
+                  <th>Date & Time</th>
+                  <th>Quote / Bill (₹)</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminBookingsTableBody">
+                <!-- Injected via JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 5. Doorstep Orders Tab -->
+        <div id="adminTabOrders" style="display: none;">
+          <h5 style="margin-bottom: 1rem;">All Doorstep Stock Orders</h5>
+          <div class="admin-table-container">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Items Ordered</th>
+                  <th>Amount</th>
+                  <th>Delivery Address</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminOrdersTableBody">
+                <!-- Injected via JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 6. Customers Tab -->
+        <div id="adminTabCustomers" style="display: none;">
+          <h5 style="margin-bottom: 1rem;">Registered Customers</h5>
+          <div class="admin-table-container">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Customer ID</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Default Address</th>
+                  <th>Registered On</th>
+                </tr>
+              </thead>
+              <tbody id="adminCustomersTableBody">
+                <!-- Injected via JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 7. Store Settings Tab -->
+        <div id="adminTabSettings" style="display: none;">
+          <h5 style="margin-bottom: 1rem;">Store Contact & Google Maps Settings (Admin Editable)</h5>
+          <form id="adminStoreSettingsForm">
+            <div class="booking-form-grid">
+              <div class="form-group">
+                <label>Shop Name</label>
+                <input type="text" id="settingShopName" class="form-control" value="Yuva Mobiles">
+              </div>
+              <div class="form-group">
+                <label>Tagline</label>
+                <input type="text" id="settingTagline" class="form-control" value="Premium Quality • Best Price • Trusted Service">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Google Maps Share Link</label>
+              <input type="url" id="settingMapLink" class="form-control" value="https://share.google/tgVATA9iNxbfaAJUW">
+              <span style="font-size: 0.75rem; color: var(--text-muted);">Direct Google Maps share link provided by store owner.</span>
+            </div>
+
+            <div class="form-group">
+              <label>Physical Address</label>
+              <textarea id="settingAddress" class="form-control" rows="2">Maccano Estate, Velappanchavadi, Poonamallee High Road, Chennai, Tamil Nadu - 600077</textarea>
+            </div>
+
+            <div class="booking-form-grid">
+              <div class="form-group">
+                <label>Phone Number</label>
+                <input type="text" id="settingPhone" class="form-control" value="+91 94432 89258">
+              </div>
+              <div class="form-group">
+                <label>WhatsApp Number (without +)</label>
+                <input type="text" id="settingWhatsApp" class="form-control" value="919443289258">
+              </div>
+            </div>
+
+            <div class="booking-form-grid">
+              <div class="form-group">
+                <label>Store Email Support</label>
+                <input type="email" id="settingEmail" class="form-control" value="yuvamobiles02@gmail.com">
+              </div>
+              <div class="form-group">
+                <label>Store Timings</label>
+                <input type="text" id="settingTiming" class="form-control" value="Monday to Sunday: 9:30 AM - 9:30 PM">
+              </div>
+            </div>
+
+            <button type="submit" class="btn-confirm-service">Save All Store Settings</button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       Add Stock Product Modal
+       ======================================================================= -->
+  <div class="modal-overlay" id="addProductModal">
+    <div class="modal-content" style="max-width: 500px;">
+      <div class="modal-header">
+        <h4>Add New Stock Item</h4>
+        <button class="btn-close-drawer" onclick="closeModal('addProductModal')">
+          <i data-lucide="x" style="width: 18px; height: 18px;"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="newProductForm">
+          <div class="form-group">
+            <label>Product Name</label>
+            <input type="text" id="newProdName" class="form-control" placeholder="e.g. Samsung 45W Fast Adapter" required>
+          </div>
+          <div class="booking-form-grid">
+            <div class="form-group">
+              <label>Category</label>
+              <select id="newProdCat" class="form-control">
+                <option value="Smartphones">Smartphones</option>
+                <option value="Accessories">Accessories</option>
+                <option value="Chargers">Fast Chargers</option>
+                <option value="Audio">Audio & Earbuds</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Brand</label>
+              <input type="text" id="newProdBrand" class="form-control" placeholder="e.g. Samsung / Yuva" required>
+            </div>
+          </div>
+          <div class="booking-form-grid">
+            <div class="form-group">
+              <label>Fixed Price (₹) (Leave 0 or set rate)</label>
+              <input type="number" id="newProdPrice" class="form-control" placeholder="0">
+            </div>
+            <div class="form-group">
+              <label>Stock Quantity</label>
+              <input type="number" id="newProdStock" class="form-control" value="10" required>
+            </div>
+          </div>
+          <button type="submit" class="btn-checkout-doorstep" style="width: 100%;">
+            Add to Store Shelves
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       Add Service / Part Modal
+       ======================================================================= -->
+  <div class="modal-overlay" id="addServiceModal">
+    <div class="modal-content" style="max-width: 500px;">
+      <div class="modal-header">
+        <h4>Add Mobile Part / Repair Service</h4>
+        <button class="btn-close-drawer" onclick="closeModal('addServiceModal')">
+          <i data-lucide="x" style="width: 18px; height: 18px;"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="newServiceForm">
+          <div class="form-group">
+            <label>Service / Part Name</label>
+            <input type="text" id="newSrvTitle" class="form-control" placeholder="e.g. Charging IC Replacement" required>
+          </div>
+          <div class="booking-form-grid">
+            <div class="form-group">
+              <label>Category</label>
+              <input type="text" id="newSrvCat" class="form-control" placeholder="e.g. Motherboard" required>
+            </div>
+            <div class="form-group">
+              <label>Fixed Price (₹)</label>
+              <input type="number" id="newSrvPrice" class="form-control" placeholder="0">
+            </div>
+          </div>
+          <div class="booking-form-grid">
+            <div class="form-group">
+              <label>Repair Duration</label>
+              <input type="text" id="newSrvDuration" class="form-control" placeholder="45 mins" value="45 mins">
+            </div>
+            <div class="form-group">
+              <label>Warranty Terms</label>
+              <input type="text" id="newSrvWarranty" class="form-control" placeholder="3 Months Warranty" value="3 Months Warranty">
+            </div>
+          </div>
+          <button type="submit" class="btn-checkout-doorstep" style="width: 100%;">
+            Save Service
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       NEW: In-Store Sale & WhatsApp Billing Modal (POS / Vyapar Style)
+       ======================================================================= -->
+  <div class="modal-overlay" id="newSaleModal">
+    <div class="modal-content" style="max-width: 720px;">
+      <div class="modal-header" style="background: #1e293b; color: white;">
+        <div>
+          <h4 style="color: white; display: flex; align-items: center; gap: 0.5rem;">
+            <i data-lucide="receipt" style="color: #38bdf8;"></i>
+            <span>Create New Sale / Tax Invoice (Vyapar Billing)</span>
+          </h4>
+          <span style="font-size: 0.8rem; color: #94a3b8;">Decrements stock automatically & generates Tax Invoice to WhatsApp</span>
+        </div>
+        <button class="btn-close-drawer" style="color: white;" onclick="closeModal('newSaleModal')">
+          <i data-lucide="x" style="width: 18px; height: 18px;"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <form id="newSaleForm">
+          <div class="booking-form-grid">
+            <div class="form-group">
+              <label>Bill To / Customer Name <span class="req">*</span></label>
+              <input type="text" id="saleCustName" class="form-control" placeholder="e.g. Selva" value="Walk-in Customer" required>
+            </div>
+            <div class="form-group">
+              <label>Contact No / WhatsApp Number <span class="req">*</span></label>
+              <input type="tel" id="saleCustPhone" class="form-control" placeholder="e.g. 7871648512" required>
+              <span style="font-size: 0.72rem; color: var(--text-muted);">Required for sending official Tax Invoice on WhatsApp</span>
+            </div>
+          </div>
+
+          <!-- Line Items Builder with HSN/SAC -->
+          <div style="margin: 1rem 0;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+              <label style="font-weight: 700; font-size: 0.875rem;">Items / Stock Sold</label>
+              <button type="button" class="btn-pos-action btn-pos-primary" style="padding: 0.3rem 0.65rem; font-size: 0.75rem;" onclick="addPosSaleRow()">
+                + Add Another Item
+              </button>
+            </div>
+            <table class="pos-items-table">
+              <thead>
+                <tr>
+                  <th style="width: 38%;">Select Product</th>
+                  <th style="width: 16%;">HSN / SAC</th>
+                  <th style="width: 18%;">Price (₹)</th>
+                  <th style="width: 10%;">Qty</th>
+                  <th style="width: 14%;">Total</th>
+                  <th style="width: 4%;"></th>
+                </tr>
+              </thead>
+              <tbody id="posSaleItemsTableBody">
+                <!-- Rows injected via JavaScript -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="booking-form-grid">
+            <div class="form-group">
+              <label>Discount Amount (₹)</label>
+              <input type="number" id="saleDiscount" class="form-control" value="0" min="0" oninput="calculatePosTotals()">
+            </div>
+            <div class="form-group">
+              <label>Payment Mode <span class="req">*</span></label>
+              <select id="salePaymentMethod" class="form-control" required onchange="handleSalePaymentModeChange()">
+                <option value="Cash" selected>Cash</option>
+                <option value="Bank Account">Bank Account (IMPS / NEFT / RTGS)</option>
+                <option value="UPI">UPI (GPay / PhonePe / Paytm)</option>
+                <option value="Credit / Debit Card">Credit / Debit Card</option>
+                <option value="Cheque">Cheque</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="booking-form-grid">
+            <div class="form-group" id="saleBankAccountGroup">
+              <label>Bank Account / Cash Account <span class="req">*</span></label>
+              <select id="saleBankAccount" class="form-control">
+                <option value="Cash in Hand" selected>Cash in Hand</option>
+                <option value="City Union Bank">City Union Bank</option>
+                <option value="Bank Of Baroda">Bank Of Baroda</option>
+                <option value="State Bank of India (SBI)">State Bank of India (SBI)</option>
+                <option value="HDFC Bank">HDFC Bank</option>
+                <option value="ICICI Bank">ICICI Bank</option>
+                <option value="Canara Bank">Canara Bank</option>
+                <option value="Other Bank Account">Other Bank Account</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Received Amount (₹) <span style="color: #059669; font-weight: 700;">(Party Payment)</span></label>
+              <input type="number" id="saleReceivedAmount" class="form-control" placeholder="0" min="0" oninput="calculatePosTotals()" style="font-weight: 700; color: #059669;">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Balance Due (₹) <span style="color: #dc2626; font-weight: 700;">(You'll Get)</span></label>
+            <input type="text" id="saleBalanceDueDisplay" class="form-control" value="₹0" readonly style="font-weight: 800; color: #dc2626; background: #fef2f2;">
+          </div>
+
+          <div class="form-group">
+            <label>Notes / Terms / IMEI Memo</label>
+            <input type="text" id="saleNotes" class="form-control" placeholder="e.g. 6 Months Warranty on display, Vivo y20 battery replaced">
+          </div>
+
+          <!-- Total Calculation Display Card -->
+          <div style="background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: var(--radius-md); padding: 1rem; margin: 1rem 0;">
+            <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.35rem;">
+              <span>Sub Total:</span>
+              <span id="posSubtotalDisplay" style="font-weight: 600;">₹0</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.35rem; color: #dc2626;">
+              <span>Discount:</span>
+              <span id="posDiscountDisplay">-₹0</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 1.25rem; font-weight: 800; border-top: 1px dashed #94a3b8; padding-top: 0.5rem; color: var(--primary);">
+              <span>Total Amount:</span>
+              <span id="posGrandTotalDisplay">₹0</span>
+            </div>
+            <div style="font-size: 0.78rem; color: #64748b; margin-top: 0.35rem; font-style: italic;" id="posAmountInWordsDisplay">
+              Amount in words: Zero Rupees only
+            </div>
+          </div>
+
+          <div style="margin-bottom: 1.25rem;">
+            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-size: 0.85rem; font-weight: 600;">
+              <input type="checkbox" id="autoOpenWhatsApp" checked style="width: 16px; height: 16px;">
+              <span>Automatically send official Tax Invoice to customer's WhatsApp upon saving</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn-checkout-doorstep" style="width: 100%; display: flex; justify-content: center; gap: 0.5rem;">
+            <i data-lucide="check-circle"></i>
+            <span>Save & Generate Tax Invoice</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       NEW: Purchases & Stock Inward Modal
+       ======================================================================= -->
+  <div class="modal-overlay" id="newPurchaseModal">
+    <div class="modal-content" style="max-width: 680px;">
+      <div class="modal-header" style="background: #0f172a; color: white;">
+        <div>
+          <h4 style="color: white; display: flex; align-items: center; gap: 0.5rem;">
+            <i data-lucide="package-plus" style="color: #38bdf8;"></i>
+            <span>Record Inventory Purchase / Stock Inward</span>
+          </h4>
+          <span style="font-size: 0.8rem; color: #94a3b8;">Increments store shelves stock and updates selling rates</span>
+        </div>
+        <button class="btn-close-drawer" style="color: white;" onclick="closeModal('newPurchaseModal')">
+          <i data-lucide="x" style="width: 18px; height: 18px;"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <form id="newPurchaseForm">
+          <div class="booking-form-grid">
+            <div class="form-group">
+              <label>Supplier / Distributor Name <span class="req">*</span></label>
+              <input type="text" id="purchaseSupplierName" class="form-control" placeholder="e.g. Chennai Mobile Spares Depot" required>
+            </div>
+            <div class="form-group">
+              <label>Supplier Phone</label>
+              <input type="tel" id="purchaseSupplierPhone" class="form-control" placeholder="e.g. 9842000000">
+            </div>
+          </div>
+
+          <div class="booking-form-grid">
+            <div class="form-group">
+              <label>Supplier Bill / Invoice #</label>
+              <input type="text" id="purchaseInvoiceNo" class="form-control" placeholder="e.g. INV-9841">
+            </div>
+            <div class="form-group">
+              <label>Payment Status</label>
+              <select id="purchasePaymentStatus" class="form-control" onchange="handlePurchasePaymentStatusChange()">
+                <option value="Paid" selected>Paid</option>
+                <option value="Unpaid / Credit">Unpaid / On Credit</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="booking-form-grid">
+            <div class="form-group">
+              <label>Payment Mode <span class="req">*</span></label>
+              <select id="purchasePaymentMethod" class="form-control" required onchange="handlePurchasePaymentModeChange()">
+                <option value="Cash" selected>Cash</option>
+                <option value="Bank Account">Bank Account / Transfer</option>
+                <option value="UPI">UPI (GPay / PhonePe / Paytm)</option>
+                <option value="Cheque">Cheque</option>
+                <option value="Credit / Unpaid">Credit / Unpaid (Supplier Due)</option>
+              </select>
+            </div>
+            <div class="form-group" id="purchaseBankAccountGroup">
+              <label>Bank Account / Cash Account <span class="req">*</span></label>
+              <select id="purchaseBankAccount" class="form-control">
+                <option value="Cash in Hand" selected>Cash in Hand</option>
+                <option value="City Union Bank">City Union Bank</option>
+                <option value="Bank Of Baroda">Bank Of Baroda</option>
+                <option value="State Bank of India (SBI)">State Bank of India (SBI)</option>
+                <option value="HDFC Bank">HDFC Bank</option>
+                <option value="ICICI Bank">ICICI Bank</option>
+                <option value="Other Bank Account">Other Bank Account</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="booking-form-grid">
+            <div class="form-group">
+              <label>Amount Paid to Supplier (₹) <span style="color: #059669; font-weight: 700;">(Outflow)</span></label>
+              <input type="number" id="purchaseAmountPaid" class="form-control" value="0" min="0" oninput="calculatePurchaseTotals()" style="font-weight: 700; color: #059669;">
+            </div>
+            <div class="form-group">
+              <label>Balance Due to Supplier (₹) <span style="color: #dc2626; font-weight: 700;">(You'll Give)</span></label>
+              <input type="text" id="purchaseBalanceDueDisplay" class="form-control" value="₹0" readonly style="font-weight: 800; color: #dc2626; background: #fef2f2;">
+            </div>
+          </div>
+
+          <!-- Line Items Builder for Purchase -->
+          <div style="margin: 1rem 0;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+              <label style="font-weight: 700; font-size: 0.875rem;">Inward Products (Shelf Restock)</label>
+              <button type="button" class="btn-pos-action btn-pos-inward" style="padding: 0.3rem 0.65rem; font-size: 0.75rem;" onclick="addPurchaseRow()">
+                + Add Another Product
+              </button>
+            </div>
+            <table class="pos-items-table">
+              <thead>
+                <tr>
+                  <th style="width: 35%;">Product</th>
+                  <th style="width: 15%;">Inward Qty</th>
+                  <th style="width: 20%;">Purchase Cost (₹)</th>
+                  <th style="width: 25%;">Selling Price (₹)</th>
+                  <th style="width: 5%;"></th>
+                </tr>
+              </thead>
+              <tbody id="posPurchaseItemsTableBody">
+                <!-- Rows injected via JavaScript -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="form-group">
+            <label>Notes / Batch Remarks</label>
+            <input type="text" id="purchaseNotes" class="form-control" placeholder="e.g. Grade-A Original batch screens & adapters">
+          </div>
+
+          <div style="background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: var(--radius-md); padding: 0.85rem; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-weight: 700;">Total Purchase Cost:</span>
+            <span id="purchaseTotalCostDisplay" style="font-size: 1.15rem; font-weight: 800; color: #d97706;">₹0</span>
+          </div>
+
+          <button type="submit" class="btn-checkout-doorstep" style="width: 100%; background: #059669; display: flex; justify-content: center; gap: 0.5rem;">
+            <i data-lucide="package-check"></i>
+            <span>Confirm Purchase & Increment Shelf Stock</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       NEW: Shop Operating Expenses Modal
+       ======================================================================= -->
+  <div class="modal-overlay" id="newExpenseModal">
+    <div class="modal-content" style="max-width: 520px;">
+      <div class="modal-header">
+        <h4>Log Shop Operating Expense</h4>
+        <button class="btn-close-drawer" onclick="closeModal('newExpenseModal')">
+          <i data-lucide="x" style="width: 18px; height: 18px;"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="newExpenseForm">
+          <div class="form-group">
+            <label>Expense Title / Description <span class="req">*</span></label>
+            <input type="text" id="expenseTitle" class="form-control" placeholder="e.g. October Shop Electricity Bill" required>
+          </div>
+
+          <div class="booking-form-grid">
+            <div class="form-group">
+              <label>Expense Category <span class="req">*</span></label>
+              <select id="expenseCategory" class="form-control" required>
+                <option value="Rent">Shop Store Rent</option>
+                <option value="Electricity">Electricity & Power</option>
+                <option value="Salary">Staff / Technician Salary</option>
+                <option value="Tools">Tools, Flux, & Consumables</option>
+                <option value="Marketing">Local Marketing & Pamphlets</option>
+                <option value="Delivery">Doorstep Delivery Fuel & Bike</option>
+                <option value="Water">Water & Refreshments</option>
+                <option value="Other">Miscellaneous Overhead</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Amount (₹) <span class="req">*</span></label>
+              <input type="number" id="expenseAmount" class="form-control" placeholder="e.g. 2500" required min="1">
+            </div>
+          </div>
+
+          <div class="booking-form-grid">
+            <div class="form-group">
+              <label>Payment Method <span class="req">*</span></label>
+              <select id="expensePaymentMethod" class="form-control" required>
+                <option value="UPI">UPI (GPay / PhonePe)</option>
+                <option value="Cash">Cash</option>
+                <option value="Bank Transfer">Bank Transfer / NEFT</option>
+                <option value="Card">Card</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Expense Date <span class="req">*</span></label>
+              <input type="date" id="expenseDate" class="form-control" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Notes / Reference</label>
+            <input type="text" id="expenseNotes" class="form-control" placeholder="e.g. EB Bill receipt # 98212">
+          </div>
+
+          <button type="submit" class="btn-checkout-doorstep" style="width: 100%; background: #dc2626; display: flex; justify-content: center; gap: 0.5rem;">
+            <i data-lucide="file-minus"></i>
+            <span>Save Expense Entry</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       NEW: Tax Invoice Modal (Exact Vyapar Invoice Layout from Image 5)
+       ======================================================================= -->
+  <div class="modal-overlay" id="invoiceModal">
+    <div class="modal-content" style="max-width: 740px;">
+      <div class="modal-header" style="background: #111827; color: white;">
+        <h4 style="color: white; display: flex; align-items: center; gap: 0.5rem; font-size: 1.1rem;">
+          <i data-lucide="file-check" style="color: #38bdf8;"></i>
+          <span>Tax Invoice & WhatsApp Dispatch</span>
+        </h4>
+        <button class="btn-close-drawer" style="color: white;" onclick="closeModal('invoiceModal')">
+          <i data-lucide="x" style="width: 18px; height: 18px;"></i>
+        </button>
+      </div>
+      <div class="modal-body" style="padding: 1.5rem; background: #f3f4f6;">
+        <div id="invoicePaperBox">
+          <!-- Rendered dynamically by JavaScript matching Screenshot 5 -->
+        </div>
+
+        <div class="invoice-actions-footer" style="display: flex; gap: 0.75rem; margin-top: 1.5rem; justify-content: center; flex-wrap: wrap;">
+          <a href="#" id="invoiceWhatsAppBtn" target="_blank" class="btn-whatsapp-bill" style="padding: 0.75rem 1.5rem; font-size: 0.95rem; border-radius: 8px;">
+            <i data-lucide="message-circle" style="width: 18px; height: 18px;"></i>
+            <span>Send Tax Invoice to Customer WhatsApp</span>
+          </a>
+          <button type="button" class="btn-quick-view" onclick="window.print()" style="padding: 0.75rem 1.25rem; border-radius: 8px;">
+            <i data-lucide="printer" style="width: 18px; height: 18px;"></i> Print / Save PDF
+          </button>
+          <button type="button" class="btn-quick-view" onclick="closeModal('invoiceModal')" style="padding: 0.75rem 1.25rem; border-radius: 8px;">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       NEW: Vyapar Reports Modal (Screenshot 2)
+       ======================================================================= -->
+  <div class="modal-overlay" id="vyaparReportsModal">
+    <div class="modal-content" style="max-width: 520px; max-height: 90vh; display: flex; flex-direction: column;">
+      <div class="modal-header" style="border-bottom: 1px solid #e2e8f0;">
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <button class="btn-close-drawer" style="border: none; background: none;" onclick="closeModal('vyaparReportsModal')">
+            <i data-lucide="arrow-left" style="width: 20px; height: 20px;"></i>
+          </button>
+          <h4 style="margin: 0; font-size: 1.15rem; font-weight: 800;">Reports</h4>
+        </div>
+        <button class="vyapar-icon-btn" onclick="document.getElementById('reportSearchInput').focus()">
+          <i data-lucide="search" style="width: 20px; height: 20px;"></i>
+        </button>
+      </div>
+
+      <div style="padding: 0.85rem 1.25rem; background: #fffbeb; border-bottom: 1px solid #fef3c7; display: flex; gap: 0.5rem; font-size: 0.8rem; color: #92400e;">
+        <span style="font-size: 1rem;">⭐</span>
+        <span>Tap the star icon to add a report to the top of this screen for easy access.</span>
+      </div>
+
+      <div style="padding: 0.75rem 1.25rem; border-bottom: 1px solid #f1f5f9;">
+        <input type="text" id="reportSearchInput" class="form-control" placeholder="Search reports..." style="border-radius: var(--radius-full); font-size: 0.85rem;" oninput="filterVyaparReports(this.value)">
+      </div>
+
+      <div class="modal-body" style="flex-grow: 1; overflow-y: auto; padding: 1.25rem;" id="vyaparReportsListContainer">
+        <!-- Transaction Reports -->
+        <div class="vyapar-reports-list-block">
+          <div class="vyapar-report-list-heading">Transaction</div>
+          <div class="vyapar-report-row-item" onclick="openVyaparReport('Sale Report')">
+            <span>Sale Report</span>
+            <span>☆</span>
+          </div>
+          <div class="vyapar-report-row-item" onclick="openVyaparReport('Purchase Report')">
+            <span>Purchase Report</span>
+            <span>☆</span>
+          </div>
+          <div class="vyapar-report-row-item" onclick="openVyaparReport('Day Book')">
+            <span>Day Book</span>
+            <span>☆</span>
+          </div>
+          <div class="vyapar-report-row-item" onclick="openVyaparReport('All Transactions')">
+            <span>All Transactions</span>
+            <span>☆</span>
+          </div>
+          <div class="vyapar-report-row-item" onclick="openVyaparReport('Bill Wise Profit')">
+            <span style="display: flex; align-items: center; gap: 0.4rem;">
+              <span>Bill Wise Profit</span>
+              <span class="vyapar-crown-badge" style="position: static; display: inline-flex;">👑</span>
+            </span>
+            <span>☆</span>
+          </div>
+          <div class="vyapar-report-row-item" onclick="openVyaparReport('Profit & Loss')">
+            <span>Profit & Loss</span>
+            <span>☆</span>
+          </div>
+          <div class="vyapar-report-row-item" onclick="openVyaparReport('Cashflow')">
+            <span>Cashflow</span>
+            <span>☆</span>
+          </div>
+          <div class="vyapar-report-row-item" onclick="openVyaparReport('Balance Sheet')">
+            <span style="display: flex; align-items: center; gap: 0.4rem;">
+              <span>Balance Sheet</span>
+              <span class="vyapar-crown-badge" style="position: static; display: inline-flex;">👑</span>
+            </span>
+            <span>☆</span>
+          </div>
+        </div>
+
+        <!-- Party Reports -->
+        <div class="vyapar-reports-list-block">
+          <div class="vyapar-report-list-heading">Party reports</div>
+          <div class="vyapar-report-row-item" onclick="openVyaparReport('Party Statement')">
+            <span>Party Statement</span>
+            <span>☆</span>
+          </div>
+          <div class="vyapar-report-row-item" onclick="openVyaparReport('Party Wise Profit & Loss')">
+            <span style="display: flex; align-items: center; gap: 0.4rem;">
+              <span>Party Wise Profit & Loss</span>
+              <span class="vyapar-crown-badge" style="position: static; display: inline-flex;">👑</span>
+            </span>
+            <span>☆</span>
+          </div>
+          <div class="vyapar-report-row-item" onclick="openVyaparReport('All Parties Report')">
+            <span>All Parties Report</span>
+            <span>☆</span>
+          </div>
+          <div class="vyapar-report-row-item" onclick="openVyaparReport('Party Report by Items')">
+            <span>Party Report by Items</span>
+            <span>☆</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       Slide-Over Shopping Cart Drawer
+       ======================================================================= -->
+  <div class="cart-drawer-overlay" id="cartDrawerOverlay">
+    <div class="cart-drawer">
+      <div class="cart-header">
+        <h3>
+          <i data-lucide="shopping-bag" style="color: var(--primary);"></i>
+          <span>Shop Stock Cart</span>
+        </h3>
+        <button class="btn-close-drawer" id="btnCloseCart">
+          <i data-lucide="x" style="width: 20px; height: 20px;"></i>
+        </button>
+      </div>
+
+      <div class="cart-body" id="cartItemsList">
+        <!-- Rendered by JavaScript -->
+      </div>
+
+      <div class="cart-footer">
+        <div class="cart-subtotal-row">
+          <span>Items Subtotal:</span>
+          <span id="cartSubtotalDisplay">₹0</span>
+        </div>
+        <div class="cart-subtotal-row">
+          <span>Doorstep Delivery:</span>
+          <span id="cartDeliveryFeeDisplay" style="color: #059669; font-weight: 600;">FREE</span>
+        </div>
+        <div class="cart-total-row">
+          <span>Grand Total:</span>
+          <span id="cartGrandTotalDisplay">₹0</span>
+        </div>
+
+        <button class="btn-checkout-doorstep" id="btnProceedDoorstepCheckout">
+          <i data-lucide="truck"></i>
+          <span>Proceed to Doorstep Delivery</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       Doorstep Delivery Checkout Modal
+       ======================================================================= -->
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 style="font-size: 1.25rem; display: flex; align-items: center; gap: 0.5rem;">
+          <i data-lucide="truck" style="color: var(--primary);"></i>
+          <span>Doorstep Delivery Checkout</span>
+        </h4>
+        <button class="btn-close-drawer" onclick="closeModal('checkoutModal')">
+          <i data-lucide="x" style="width: 18px; height: 18px;"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div id="checkoutItemsSummary"></div>
+
+        <form id="doorstepOrderForm">
+          <div class="booking-form-grid">
+            <div class="form-group">
+              <label for="orderCustomerName">Recipient Name <span class="req">*</span></label>
+              <input type="text" id="orderCustomerName" class="form-control" placeholder="e.g. Anand Sundaram" required>
+            </div>
+            <div class="form-group">
+              <label for="orderCustomerPhone">Phone Number <span class="req">*</span></label>
+              <input type="tel" id="orderCustomerPhone" class="form-control" placeholder="e.g. 9842100000" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="orderCustomerEmail">Email Address</label>
+            <input type="email" id="orderCustomerEmail" class="form-control" placeholder="e.g. anand@gmail.com">
+          </div>
+
+          <div class="form-group">
+            <label for="orderAddress">Full Doorstep Delivery Address <span class="req">*</span></label>
+            <textarea id="orderAddress" class="form-control" rows="2" placeholder="House/Flat No, Apartment Name, Street, Landmark, Velappanchavadi, Chennai" required></textarea>
+          </div>
+
+          <div class="booking-form-grid">
+            <div class="form-group">
+              <label for="orderPincode">Pincode <span class="req">*</span></label>
+              <input type="text" id="orderPincode" class="form-control" value="600077" required>
+            </div>
+            <div class="form-group">
+              <label for="orderDeliverySlot">Preferred Delivery Slot <span class="req">*</span></label>
+              <select id="orderDeliverySlot" class="form-control" required>
+                <option value="Within 2 Hours (Express)">Express (Within 2 Hours)</option>
+                <option value="Today Evening (5 PM - 8 PM)">Today Evening (5 PM - 8 PM)</option>
+                <option value="Tomorrow Morning (10 AM - 1 PM)">Tomorrow Morning (10 AM - 1 PM)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="orderPaymentMethod">Payment Option <span class="req">*</span></label>
+            <select id="orderPaymentMethod" class="form-control" required>
+              <option value="Cash on Delivery (COD)">Cash on Delivery (COD) - Pay when rider arrives</option>
+              <option value="UPI on Delivery (GPay / PhonePe / Paytm)">UPI on Delivery (GPay / PhonePe / Paytm scanner)</option>
+              <option value="Credit / Debit Card on Delivery">Card on Delivery (Mobile POS Machine)</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-checkout-doorstep" style="margin-top: 1.5rem; width: 100%;">
+            <i data-lucide="check-circle"></i>
+            <span>Confirm Order & Dispatch to Doorstep</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       Service Booking Success Modal
+       ======================================================================= -->
+  <div class="modal-overlay" id="bookingSuccessModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4>Service Booking Confirmation</h4>
+        <button class="btn-close-drawer" onclick="closeModal('bookingSuccessModal')">
+          <i data-lucide="x" style="width: 18px; height: 18px;"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div id="bookingSuccessDetails"></div>
+        <div style="display: flex; gap: 0.75rem;">
+          <a href="#" id="btnWhatsAppBooking" target="_blank" class="btn-checkout-doorstep" style="background: #25d366; text-decoration: none; flex: 1;">
+            <i data-lucide="message-circle"></i>
+            <span>Send Details to Yuva WhatsApp</span>
+          </a>
+          <button class="btn-quick-view" onclick="closeModal('bookingSuccessModal')" style="padding: 0 1.5rem;">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       Order Success Modal
+       ======================================================================= -->
+  <div class="modal-overlay" id="orderSuccessModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4>Stock Order Dispatched</h4>
+        <button class="btn-close-drawer" onclick="closeModal('orderSuccessModal')">
+          <i data-lucide="x" style="width: 18px; height: 18px;"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div id="orderSuccessDetails"></div>
+        <div style="display: flex; gap: 0.75rem;">
+          <a href="#" id="btnWhatsAppOrder" target="_blank" class="btn-checkout-doorstep" style="background: #25d366; text-decoration: none; flex: 1;">
+            <i data-lucide="message-circle"></i>
+            <span>Share Order on WhatsApp</span>
+          </a>
+          <button class="btn-quick-view" onclick="closeModal('orderSuccessModal')" style="padding: 0 1.5rem;">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       Product Quick View Modal
+       ======================================================================= -->
+  <div class="modal-overlay" id="productModal">
+    <div class="modal-content" style="max-width: 780px;">
+      <div class="modal-header">
+        <h4>Product Specifications & Stock</h4>
+        <button class="btn-close-drawer" onclick="closeModal('productModal')">
+          <i data-lucide="x" style="width: 18px; height: 18px;"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="productModalBody"></div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       Floating Action Buttons (WhatsApp & Phone)
+       ======================================================================= -->
+  <div class="floating-actions">
+    <a href="https://wa.me/919443289258?text=Hi%20Yuva%20Mobiles,%20I%20would%20like%20to%20inquire%20about%20mobile%20service%20and%20shop%20stocks." target="_blank" class="float-btn whatsapp" title="Chat on WhatsApp" id="floatingWhatsAppBtn">
+      <i data-lucide="message-circle" style="width: 26px; height: 26px;"></i>
+    </a>
+    <a href="tel:+919443289258" class="float-btn phone" title="Call Yuva Mobiles Hotline" id="floatingPhoneBtn">
+      <i data-lucide="phone" style="width: 22px; height: 22px;"></i>
+    </a>
+  </div>
+
+  <!-- =======================================================================
+       Toast Container
+       ======================================================================= -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- JavaScript Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
