@@ -3744,3 +3744,95 @@ img, video {
     width: 100%;
   }
 }
+
+/* Top portion mobile refinement */
+@media (max-width: 768px) {
+  .top-bar {
+    padding: 0.45rem 0;
+  }
+  .top-bar-content {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+  }
+  .top-bar-left, .top-bar-right {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.75rem;
+  }
+  .top-bar-item {
+    font-size: 0.72rem;
+    text-align: center;
+  }
+  .top-bar-right .badge-pulse {
+    order: -1;
+    width: auto;
+    max-width: 100%;
+    text-align: center;
+    white-space: normal;
+  }
+  .main-header .header-inner {
+    height: auto;
+    min-height: 64px;
+    padding: 0.65rem 0;
+    gap: 0.5rem;
+  }
+  .brand-logo-wrap {
+    gap: 0.55rem;
+    min-width: 0;
+    flex: 1;
+  }
+  .brand-logo-img {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+  }
+  .brand-text-block {
+    min-width: 0;
+  }
+  .brand-text-block h1 {
+    font-size: 1.1rem;
+    flex-wrap: wrap;
+    line-height: 1.15;
+  }
+  .brand-tagline-sub {
+    font-size: 0.6rem;
+    line-height: 1.25;
+    white-space: normal;
+  }
+  .header-actions {
+    gap: 0.35rem;
+    flex-shrink: 0;
+  }
+  .btn-icon-cart, .mobile-menu-btn {
+    width: 40px;
+    height: 40px;
+  }
+  #headerAuthSection .btn-user-auth {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .top-bar-left .top-bar-item:first-child {
+    display: none;
+  }
+  .top-bar-right .badge-pulse {
+    display: none;
+  }
+  .brand-tagline-sub {
+    display: none;
+  }
+  .brand-text-block h1 {
+    font-size: 1rem;
+  }
+  .verified-icon svg {
+    width: 16px !important;
+    height: 16px !important;
+  }
+}
