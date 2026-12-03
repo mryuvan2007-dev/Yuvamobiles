@@ -430,6 +430,77 @@ function switchAuthTab(tab) {
   }
 }
 
+function togglePasswordVisibility(inputId, btn) {
+  const input = document.getElementById(inputId);
+  if (!input) return;
+  const isHidden = input.type === "password";
+  input.type = isHidden ? "text" : "password";
+  btn.innerHTML = isHidden
+    ? '<i data-lucide="eye-off" style="width:18px;height:18px;"></i>'
+    : '<i data-lucide="eye" style="width:18px;height:18px;"></i>';
+  btn.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+  if (window.lucide) lucide.createIcons();
+}
+
+function openForgotPassword() {
+  closeModal("authModal");
+  const modal = document.getElementById("forgotPasswordModal");
+  if (modal) {
+    modal.classList.add("active");
+    const form = document.getElementById("forgotPasswordForm");
+    if (form) form.reset();
+    if (window.lucide) lucide.createIcons();
+  }
+}
+
+function closeForgotPassword() {
+  closeModal("forgotPasswordModal");
+  openAuthModal();
+}
+
+async function handleForgotPasswordSubmit(e) {
+  e.preventDefault();
+  const email = document.getElementById("fpEmail").value.trim().toLower();
+  const phone = document.getElementById("fpPhone").value.trim();
+  const newPassword = document.getElementById("fpNewPassword").value;
+  const confirmPassword = document.getElementById("fpConfirmPassword").value;
+  const msg = document.getElementById("forgotPasswordMsg");
+
+  msg.style.display = "none";
+  msg.textContent = "";
+
+  if (newPassword.length < 6) {
+    msg.style.display = "block";
+    msg.style.color = "#dc2626";
+    msg.textContent = "Password must be at least 6 characters.";
+    return;
+  }
+  if (newPassword !== confirmPassword) {
+    msg.style.display = "block";
+    msg.style.color = "#dc2626";
+    msg.textContent = "Passwords do not match.";
+    return;
+  }
+
+  try {
+    const data = await apiRequest("/api/auth/forgot-password", "POST", { email, phone, newPassword });
+    if (data.success) {
+      msg.style.display = "block";
+      msg.style.color = "#16a34a";
+      msg.textContent = "Password reset successful. Please sign in with your new password.";
+      showToast("Password reset successful. Please sign in.", "success");
+      setTimeout(() => {
+        closeModal("forgotPasswordModal");
+        openAuthModal();
+      }, 1200);
+    }
+  } catch (err) {
+    msg.style.display = "block";
+    msg.style.color = "#dc2626";
+    msg.textContent = err.message || "Unable to reset password.";
+  }
+}
+
 // --------------------------------------------------------------------------
 // Customer Dashboard Modal
 // --------------------------------------------------------------------------

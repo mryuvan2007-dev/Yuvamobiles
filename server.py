@@ -882,6 +882,41 @@ class YuvaAppHandler(SimpleHTTPRequestHandler):
             self.send_json({"success": True})
             return
 
+        # 3b. Forgot/Reset Password (Customer only)
+        if path == "/api/auth/forgot-password":
+            email = body.get("email", "").strip().lower()
+            phone = body.get("phone", "").strip()
+            new_password = body.get("newPassword", "")
+
+            if not email or not phone or len(new_password) < 6:
+                self.send_error_json("Email, registered phone number, and new password (min 6 characters) are required.")
+                return
+
+            def _norm_phone(v):
+                digits = "".join(ch for ch in str(v) if ch.isdigit())
+                return digits[-10:] if len(digits) >= 10 else digits
+
+            conn = get_db()
+            c = conn.cursor()
+            c.execute("SELECT id, phone, role FROM users WHERE LOWER(email) = LOWER(?)", (email,))
+            user = c.fetchone()
+            if not user or user["role"] != "customer":
+                conn.close()
+                self.send_error_json("Customer account not found. Password reset is available for customer accounts only.")
+                return
+
+            if _norm_phone(user["phone"]) != _norm_phone(phone):
+                conn.close()
+                self.send_error_json("Registered phone number does not match this customer account.")
+                return
+
+            c.execute("UPDATE users SET password_hash = ? WHERE id = ?", (hash_password(new_password), user["id"]))
+            c.execute("DELETE FROM tokens WHERE user_id = ?", (user["id"],))
+            conn.commit()
+            conn.close()
+            self.send_json({"success": True, "message": "Password reset successful. Please sign in with your new password."})
+            return
+
         # 4. Create Service Pre-Booking (Doorstep or In-Shop)
         if path == "/api/bookings":
             user = self.get_auth_user()
