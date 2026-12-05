@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="css/style.css">
 
   <!-- Lucide Icons CDN -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@latest" defer></script>
 </head>
 <body>
 
@@ -795,7 +795,7 @@
 
         <!-- Store Map Card with Direct Google Maps Link -->
         <div class="store-map-card">
-          <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?w=800&auto=format&fit=crop&q=80" alt="Map Location" class="map-bg-img">
+          <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?w=800&auto=format&fit=crop&q=80" alt="Map Location" class="map-bg-img">
           <div class="map-card-overlay">
             <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
               <span style="background: #2563eb; color: white; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700;">GOOGLE MAPS LINK</span>
@@ -838,7 +838,7 @@
       <div class="footer-top-grid">
         <div class="footer-brand">
           <h3>
-            <img src="assets/images/yuva-logo.jpg" alt="Logo" style="width: 32px; height: 32px; border-radius: 8px; display: inline-block;">
+            <img loading="lazy" decoding="async" src="assets/images/yuva-logo.jpg" alt="Logo" style="width: 32px; height: 32px; border-radius: 8px; display: inline-block;">
             <span id="footerBrandTitle">YUVA MOBILES</span>
           </h3>
           <p>
@@ -1096,7 +1096,7 @@
             <div class="vyapar-app-header">
               <div class="vyapar-app-header-left">
                 <div class="vyapar-app-logo-badge">
-                  <img src="assets/images/yuva-logo.jpg" alt="Yuva">
+                  <img loading="lazy" decoding="async" src="assets/images/yuva-logo.jpg" alt="Yuva">
                 </div>
                 <div>
                   <div class="vyapar-app-brand-title">YUVA Mobiles</div>
@@ -2388,5 +2388,6 @@
   <script src="js/app.js"></script>
 </body>
 </html>
+
 
 

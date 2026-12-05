@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    Yuva Mobiles - Comprehensive Modern Styling
    "Premium Quality • Best Price • Trusted Service"
    ========================================================================== */
@@ -3748,91 +3748,262 @@ img, video {
 /* Top portion mobile refinement */
 @media (max-width: 768px) {
   .top-bar {
-    padding: 0.45rem 0;
+    padding: 0.4rem 0;
   }
   .top-bar-content {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.35rem;
+    gap: 0.3rem;
   }
-  .top-bar-left, .top-bar-right {
+  .top-bar-left {
+    display: none !important;
+  }
+  .top-bar-right {
     width: 100%;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 0.4rem 0.75rem;
+    gap: 0.35rem 0.6rem;
   }
   .top-bar-item {
     font-size: 0.72rem;
     text-align: center;
   }
   .top-bar-right .badge-pulse {
-    order: -1;
-    width: auto;
-    max-width: 100%;
-    text-align: center;
+    font-size: 0.68rem;
+    padding: 0.25rem 0.55rem;
     white-space: normal;
+    text-align: center;
+    line-height: 1.3;
   }
   .main-header .header-inner {
-    height: auto;
-    min-height: 64px;
-    padding: 0.65rem 0;
-    gap: 0.5rem;
+    height: auto !important;
+    min-height: 62px;
+    padding: 0.6rem 1rem;
+    gap: 0.4rem;
+    align-items: center;
+    box-sizing: border-box;
   }
   .brand-logo-wrap {
-    gap: 0.55rem;
+    gap: 0.5rem;
     min-width: 0;
-    flex: 1;
+    flex: 1 1 auto;
+    overflow: hidden;
   }
   .brand-logo-img {
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
     flex-shrink: 0;
   }
   .brand-text-block {
     min-width: 0;
+    overflow: hidden;
   }
   .brand-text-block h1 {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
+    line-height: 1.2;
     flex-wrap: wrap;
-    line-height: 1.15;
+    gap: 0.2rem;
   }
   .brand-tagline-sub {
-    font-size: 0.6rem;
+    font-size: 0.58rem;
     line-height: 1.25;
     white-space: normal;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
   }
   .header-actions {
-    gap: 0.35rem;
+    gap: 0.3rem;
     flex-shrink: 0;
+    margin-left: auto;
   }
-  .btn-icon-cart, .mobile-menu-btn {
+  .header-actions .btn-book-nav {
+    display: none !important;
+  }
+  #headerAuthSection .btn-user-auth span {
+    display: none !important;
+  }
+  #headerAuthSection .btn-user-auth,
+  .btn-icon-cart,
+  .mobile-menu-btn {
     width: 40px;
     height: 40px;
-  }
-  #headerAuthSection .btn-user-auth {
-    width: 40px;
-    height: 40px;
+    min-width: 40px;
     padding: 0;
+    display: inline-flex;
+    align-items: center;
     justify-content: center;
+  }
+  .hero-section {
+    padding-top: 2.5rem;
   }
 }
 
 @media (max-width: 480px) {
-  .top-bar-left .top-bar-item:first-child {
-    display: none;
-  }
   .top-bar-right .badge-pulse {
-    display: none;
+    display: none !important;
   }
   .brand-tagline-sub {
-    display: none;
+    display: none !important;
   }
   .brand-text-block h1 {
-    font-size: 1rem;
+    font-size: 0.98rem;
   }
-  .verified-icon svg {
-    width: 16px !important;
-    height: 16px !important;
+  .verified-icon {
+    display: none !important;
   }
+  .brand-logo-img {
+    width: 34px;
+    height: 34px;
+  }
+  #headerAuthSection .btn-user-auth,
+  .btn-icon-cart,
+  .mobile-menu-btn {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+  }
+}
+
+/* Hero mobile alignment fix */
+@media (max-width: 768px) {
+  .hero-section .container,
+  .hero-grid {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+    box-sizing: border-box;
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .hero-grid > *,
+  .hero-content,
+  .hero-card-preview,
+  .hero-badge-floating,
+  .hero-logo-display,
+  .hero-brand-meta,
+  .hero-feature-pills,
+  .feature-pill-item,
+  .pill-text,
+  .hero-cta-group,
+  .hero-stats-row {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+  }
+  .hero-bg-glow {
+    width: 280px;
+    height: 280px;
+    right: -80px;
+    top: -60px;
+  }
+  .hero-tag {
+    max-width: 100%;
+    white-space: normal;
+    text-align: left;
+  }
+  .hero-title, .hero-desc {
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+  .hero-stats-row {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .hero-card-preview {
+    padding: 1.25rem !important;
+  }
+  .hero-badge-floating {
+    position: static !important;
+    margin-bottom: 1rem;
+    width: fit-content;
+    max-width: 100%;
+  }
+}
+
+/* Additional mobile overflow & smoothness fixes */
+@media (max-width: 768px) {
+  .btn-track-submit {
+    width: 100%;
+    justify-content: center;
+  }
+  .track-input-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .track-input-row input,
+  .track-input-row .btn-track-submit {
+    width: 100%;
+    max-width: 100%;
+  }
+  .location-radio-label,
+  .location-card,
+  .addon-card,
+  .booking-form-grid,
+  .booking-form-grid > * {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .modal-overlay .modal-content {
+    overflow-x: hidden;
+  }
+}
+
+@media (max-width: 480px) {
+  .location-card {
+    padding: 0.85rem;
+  }
+  .addon-card {
+    padding: 0.85rem;
+  }
+}
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Mobile grid/overflow corrections */
+@media (max-width: 768px) {
+  .tracker-search-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .tracker-search-bar .tracker-input,
+  .tracker-search-bar .btn-track-submit {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .service-location-toggle,
+  .addon-grid,
+  .issues-grid,
+  .products-grid,
+  .trust-grid,
+  .coverage-grid,
+  .shop-catalog-grid,
+  .feature-cards-grid,
+  .service-includes-grid,
+  .contact-info-cards,
+  .footer-grid,
+  .admin-stats-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .service-location-toggle > *,
+  .addon-grid > *,
+  .issues-grid > *,
+  .products-grid > * {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  .tracker-container-card {
+    padding: 1.25rem !important;
+  }
+}
+@media (max-width: 480px) {
+  .tracker-container-card { padding: 1rem !important; }
 }
