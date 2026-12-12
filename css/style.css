@@ -4124,3 +4124,70 @@ img, video { max-width: 100%; height: auto; }
   .pos-items-table, .admin-table { min-width: 520px; }
   .sales-table-wrap, .table-responsive, .admin-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 }
+
+/* Product shelves: 3 horizontal swipe rows */
+.products-shelf-layout {
+  display: flex !important;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.product-shelf-row {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 1rem;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+.product-shelf-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
+}
+.product-shelf-title {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #0f172a;
+}
+.product-shelf-sub {
+  margin: 0.2rem 0 0;
+  font-size: 0.8rem;
+  color: #64748b;
+}
+.product-shelf-controls { display: flex; gap: 0.5rem; }
+.shelf-nav-btn {
+  width: 38px; height: 38px; border-radius: 10px; border: 1px solid #dbe3ef;
+  background: #f8fafc; color: #0f172a; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.shelf-nav-btn:hover { background: #eef2ff; }
+.product-shelf-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 280px;
+  gap: 1rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0.15rem 0.75rem;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+.product-shelf-track .product-card-shelf {
+  scroll-snap-align: start;
+  min-width: 0;
+  height: 100%;
+}
+.product-card-shelf .product-thumb-wrap { height: 180px; }
+.product-card-shelf .product-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; }
+.product-card-shelf .product-title { font-size: 0.95rem; line-height: 1.35; min-height: 2.6em; }
+.prod-price-compare { display: flex; flex-direction: column; align-items: flex-start; gap: 0.2rem; }
+.online-price-label { font-size: 0.78rem; color: #64748b; }
+.online-price-label s { color: #94a3b8; }
+.price-note { font-size: 0.72rem; color: #059669; font-weight: 700; }
+.shelf-load-more-wrap { margin-top: 0.75rem; display: flex; justify-content: center; }
+.shelf-load-more-btn { padding: 0.7rem 1rem; }
+
+@media (max-width: 768px) {
+  .product-shelf-track { grid-auto-columns: 78vw; }
+  .product-shelf-head { align-items: flex-start; }
+}

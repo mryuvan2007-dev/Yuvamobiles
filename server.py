@@ -103,6 +103,7 @@ def init_database():
         brand TEXT NOT NULL,
         price REAL DEFAULT 0,
         original_price REAL DEFAULT 0,
+        online_price REAL DEFAULT 0,
         stock INTEGER NOT NULL,
         status TEXT NOT NULL,
         badge TEXT,
@@ -114,6 +115,11 @@ def init_database():
         updated_at TEXT NOT NULL
     )
     """)
+    # Migration for existing DBs
+    try:
+        c.execute("ALTER TABLE products ADD COLUMN online_price REAL DEFAULT 0")
+    except Exception:
+        pass
 
     # Pre-Booked Services
     c.execute("""
@@ -355,22 +361,193 @@ def seed_services(cursor):
         """, (s["id"], s["title"], s["category"], s["short_desc"], s["duration"], s["starting_price"], s["warranty"], s["doorstep_eligible"], s["icon"], datetime.now().isoformat()))
 
 def seed_inventory(cursor):
-    initial_products = [
-        {"id": "prod-101", "name": "Apple iPhone 15 (128GB, Black)", "category": "Smartphones", "sub_category": "Brand New", "brand": "Apple", "price": 0, "original_price": 0, "stock": 5, "status": "In Stock", "badge": "Bestseller", "rating": 4.9, "reviews": 128, "image": "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=600&auto=format&fit=crop&q=80", "specs": ["Dynamic Island", "48MP Main Camera", "A16 Bionic Chip", "USB-C Connector", "1 Year Apple Warranty"], "description": "Official sealed Indian unit with full manufacturer warranty. Get express doorstep delivery within 2 hours."},
-        {"id": "prod-102", "name": "Samsung Galaxy S24 Ultra (256GB, Titanium Gray)", "category": "Smartphones", "sub_category": "Brand New", "brand": "Samsung", "price": 0, "original_price": 0, "stock": 3, "status": "In Stock", "badge": "Flagship", "rating": 4.9, "reviews": 94, "image": "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=600&auto=format&fit=crop&q=80", "specs": ["Galaxy AI Enabled", "200MP Quad Camera", "Snapdragon 8 Gen 3", "Built-in S-Pen", "Titanium Frame"], "description": "The ultimate AI smartphone with flat display and unmatched zoom capabilities. In-shop stock ready for instant doorstep delivery."},
-        {"id": "prod-103", "name": "OnePlus 12R (256GB / 16GB RAM, Cool Blue)", "category": "Smartphones", "sub_category": "Brand New", "brand": "OnePlus", "price": 0, "original_price": 0, "stock": 7, "status": "In Stock", "badge": "Top Value", "rating": 4.8, "reviews": 83, "image": "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600&auto=format&fit=crop&q=80", "specs": ["Snapdragon 8 Gen 2", "5500 mAh Battery", "100W SUPERVOOC Charging", "120Hz ProXDR Display"], "description": "High performance gaming & battery monster. Genuine Indian retail pack with fast doorstep dispatch."},
-        {"id": "prod-104", "name": "Nothing Phone (2a) (128GB, White)", "category": "Smartphones", "sub_category": "Brand New", "brand": "Nothing", "price": 0, "original_price": 0, "stock": 6, "status": "In Stock", "badge": "Trending", "rating": 4.7, "reviews": 57, "image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&auto=format&fit=crop&q=80", "specs": ["Iconic Glyph Interface", "Custom Dimensity 7200 Pro", "50MP Dual Rear Camera", "Flexible AMOLED Display"], "description": "Distinctive transparent design with smooth Nothing OS 2.5. Ready for same-day delivery."},
-        {"id": "prod-105", "name": "Apple iPhone 13 (128GB, Midnight) - Certified Refurbished", "category": "Smartphones", "sub_category": "Certified Refurbished", "brand": "Apple", "price": 0, "original_price": 0, "stock": 4, "status": "In Stock", "badge": "Certified Yuva Refurbished", "rating": 4.8, "reviews": 42, "image": "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600&auto=format&fit=crop&q=80", "specs": ["100% Genuine Parts", "Battery Health 90%+", "32-Point Quality Inspected", "6 Months Yuva Warranty + Bill"], "description": "Flawless condition with zero scratches. Thoroughly tested by Yuva certified technicians. Includes original cable and invoice."},
-        {"id": "prod-201", "name": "Yuva Ultra 65W GaN Fast Charger (Type-C + USB-A)", "category": "Accessories", "sub_category": "Fast Chargers", "brand": "Yuva Mobiles", "price": 0, "original_price": 0, "stock": 18, "status": "In Stock", "badge": "Must Have", "rating": 4.9, "reviews": 210, "image": "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=600&auto=format&fit=crop&q=80", "specs": ["GaN III Fast Technology", "Supports iPhone 15/14, Mac, Samsung PPS", "Dual Port Simultaneous Fast Charge"], "description": "Pocket-sized ultra fast charger that powers up your smartphone from 0 to 65% in just 25 minutes. 1 Year replacement warranty."},
-        {"id": "prod-202", "name": "Apple 20W USB-C Original Power Adapter", "category": "Accessories", "sub_category": "Fast Chargers", "brand": "Apple", "price": 0, "original_price": 0, "stock": 12, "status": "In Stock", "badge": "Original Apple", "rating": 4.9, "reviews": 144, "image": "https://images.unsplash.com/photo-1622445262464-84b1456045b6?w=600&auto=format&fit=crop&q=80", "specs": ["100% Genuine Apple Sealed", "Compatible with iPhone 8 to 15 series", "Official Serial Number Validated"], "description": "Original Apple charging adapter with barcode verification. Delivered in sealed pack to your doorstep."},
-        {"id": "prod-203", "name": "MagSafe Magnetic Wireless Powerbank (10,000mAh)", "category": "Accessories", "sub_category": "Accessories", "brand": "Yuva Mobiles", "price": 0, "original_price": 0, "stock": 14, "status": "In Stock", "badge": "Bestseller", "rating": 4.8, "reviews": 112, "image": "https://images.unsplash.com/photo-1609592426815-38ceb3c375e2?w=600&auto=format&fit=crop&q=80", "specs": ["15W Magnetic Snap-On Wireless", "22.5W Fast Wired PD Output", "LED Digital Battery Indicator"], "description": "Snaps firmly to iPhone 12/13/14/15 or any phone with magnetic case. Compact, travel-friendly, and safe for flight."},
-        {"id": "prod-204", "name": "Yuva Pro Sound Active Noise Cancelling TWS Earbuds", "category": "Accessories", "sub_category": "Audio", "brand": "Yuva Mobiles", "price": 0, "original_price": 0, "stock": 9, "status": "In Stock", "badge": "Premium Audio", "rating": 4.9, "reviews": 86, "image": "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600&auto=format&fit=crop&q=80", "specs": ["35dB Hybrid Active Noise Cancellation", "40-Hour Total Playtime", "Quad Mic ENC for Clear Calls"], "description": "Studio grade clarity and punchy deep bass. Fast Bluetooth 5.3 pairing with low latency gaming mode."}
+    def add(items, base, category, sub_category, brand, image, specs, desc_prefix, badge="In Stock Pick", stock=8):
+        out = []
+        for i, (name, online) in enumerate(items, 1):
+            store = int(round(online * 1.10))
+            out.append({
+                "id": f"{base}-{i:03d}",
+                "name": name,
+                "category": category,
+                "sub_category": sub_category,
+                "brand": brand,
+                "price": store,
+                "original_price": store,
+                "online_price": online,
+                "stock": stock if stock > 2 else 3,
+                "status": "In Stock",
+                "badge": badge,
+                "rating": 4.6 + ((i % 4) * 0.1),
+                "reviews": 20 + (i * 7) % 180,
+                "image": image,
+                "specs": specs,
+                "description": f"{desc_prefix} Online price compared and store price includes extra 10% margin."
+            })
+        return out
+
+    initial_products = []
+
+    phone_img = "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&auto=format&fit=crop&q=80"
+    samsung_img = "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=600&auto=format&fit=crop&q=80"
+    iphone_img = "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=600&auto=format&fit=crop&q=80"
+    charger_img = "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=600&auto=format&fit=crop&q=80"
+    cable_img = "https://images.unsplash.com/photo-1615526675159-e248c3021d3f?w=600&auto=format&fit=crop&q=80"
+    audio_img = "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600&auto=format&fit=crop&q=80"
+    powerbank_img = "https://images.unsplash.com/photo-1609592426815-38ceb3c375e2?w=600&auto=format&fit=crop&q=80"
+    case_img = "https://images.unsplash.com/photo-1601593346740-925612772716?w=600&auto=format&fit=crop&q=80"
+
+    # Smartphones - Apple
+    apple = []
+    for model, base in [("iPhone 13",42999),("iPhone 14",58999),("iPhone 14 Plus",66999),("iPhone 15",69999),("iPhone 15 Plus",79999),("iPhone 15 Pro",119900),("iPhone 15 Pro Max",134900),("iPhone 16",79900),("iPhone 16 Plus",89900),("iPhone 16 Pro",119900),("iPhone 16 Pro Max",144900),("iPhone 16e",59900)]:
+        for storage, adj in [("128GB",0),("256GB",10000),("512GB",25000)]:
+            if model in ("iPhone 15 Pro","iPhone 15 Pro Max","iPhone 16 Pro","iPhone 16 Pro Max") and storage=="128GB": 
+                continue
+            apple.append((f"Apple {model} ({storage})", base+adj))
+    initial_products += add(apple, "ph-apple", "Smartphones", "Brand New Phones", "Apple", iphone_img, ["Official Indian Unit","Brand Warranty","GST Invoice","Doorstep Delivery"], "Latest Apple iPhone model.", "Apple", 5)
+
+    # Samsung
+    samsung = []
+    for model, base in [("Galaxy S23 FE",34999),("Galaxy S24",64999),("Galaxy S24+",79999),("Galaxy S24 Ultra",109999),("Galaxy S25",80999),("Galaxy S25 Ultra",129999),("Galaxy A15 5G",16999),("Galaxy A25 5G",23999),("Galaxy A35 5G",27999),("Galaxy A55 5G",35999),("Galaxy M15 5G",12999),("Galaxy M35 5G",16999),("Galaxy F15 5G",12999),("Galaxy Z Flip6",99999),("Galaxy Z Fold6",164999)]:
+        for storage, adj in [("128GB",0),("256GB",6000)]:
+            if "Ultra" in model or "Fold" in model or "Flip" in model:
+                if storage=="128GB": continue
+            samsung.append((f"Samsung {model} ({storage})", base+adj))
+    initial_products += add(samsung, "ph-samsung", "Smartphones", "Brand New Phones", "Samsung", samsung_img, ["Original Samsung","Brand Warranty","5G Ready","Doorstep Delivery"], "Latest Samsung smartphone.", "Samsung", 6)
+
+    # OnePlus / Nothing / Google / Xiaomi / Vivo / Oppo / Realme / Motorola
+    other_phones = [
+        ("OnePlus 12R (8GB/128GB)",39999,"OnePlus"),("OnePlus 12R (16GB/256GB)",45999,"OnePlus"),("OnePlus 12 (12GB/256GB)",59999,"OnePlus"),("OnePlus Nord CE4 (8GB/128GB)",22999,"OnePlus"),("OnePlus Nord 4 (8GB/256GB)",29999,"OnePlus"),("OnePlus 13R (12GB/256GB)",42999,"OnePlus"),
+        ("Nothing Phone (2a) 8GB/128GB",21999,"Nothing"),("Nothing Phone (2a) 8GB/256GB",25999,"Nothing"),("Nothing Phone (3a) 8GB/128GB",24999,"Nothing"),("Nothing Phone (3a) Pro 8GB/256GB",31999,"Nothing"),
+        ("Google Pixel 8a (128GB)",39999,"Google"),("Google Pixel 8a (256GB)",45999,"Google"),("Google Pixel 9 (256GB)",79999,"Google"),
+        ("Xiaomi 14 Civi (8GB/256GB)",39999,"Xiaomi"),("Redmi Note 13 Pro 5G (8GB/256GB)",24999,"Xiaomi"),("Redmi Note 14 Pro 5G (8GB/256GB)",26999,"Xiaomi"),("Redmi 13 5G (6GB/128GB)",13999,"Xiaomi"),("POCO X6 Pro 5G (8GB/256GB)",23999,"Xiaomi"),("POCO F6 5G (8GB/256GB)",29999,"Xiaomi"),
+        ("Vivo V30 5G (8GB/256GB)",29999,"Vivo"),("Vivo V40 5G (8GB/256GB)",34999,"Vivo"),("Vivo T3 5G (8GB/128GB)",17999,"Vivo"),("Vivo Y28 5G (8GB/128GB)",13999,"Vivo"),("iQOO Z9 5G (8GB/128GB)",17999,"Vivo"),("iQOO Neo 9 Pro 5G (8GB/256GB)",31999,"Vivo"),
+        ("OPPO Reno 12 5G (8GB/256GB)",32999,"Oppo"),("OPPO F27 Pro+ 5G (8GB/256GB",27999,"Oppo"),("OPPO A3 Pro 5G (8GB/128GB)",17999,"Oppo"),("OPPO K12x 5G (6GB/128GB)",12999,"Oppo"),
+        ("Realme 12 Pro+ 5G (8GB/256GB)",27999,"Realme"),("Realme GT 6T 5G (8GB/256GB)",30999,"Realme"),("Realme Narzo 70 Pro 5G (8GB/256GB)",19999,"Realme"),("Realme 13 Pro 5G (8GB/256GB)",26999,"Realme"),
+        ("Motorola Edge 50 Fusion (8GB/128GB)",22999,"Motorola"),("Motorola Edge 50 Pro (8GB/256GB)",29999,"Motorola"),("Moto G85 5G (8GB/128GB)",17999,"Motorola"),("Moto G64 5G (8GB/128GB)",14999,"Motorola"),
     ]
+    for idx,(name,online,brand) in enumerate(other_phones,1):
+        img = phone_img
+        if brand=="Samsung": img=samsung_img
+        initial_products += add([(name,online)], f"ph-{brand.lower()}-{idx}", "Smartphones", "Brand New Phones", brand, img, ["Brand Warranty","Original Sealed","5G/Latest Specs","Doorstep Delivery"], f"{brand} latest smartphone.", brand, 5)
+
+    # Chargers - many brands/watts
+    charger_items = []
+    for brand in ["Apple","Samsung","OnePlus","Xiaomi","Realme","Boat","Anker","Portronics","Ambrane","Mi"]:
+        for watt, base in [("20W",699),("25W",999),("33W",1199),("45W",1799),("65W",2299),("67W",2499),("80W",2999),("100W",3499),("120W",3999)]:
+            # Skip unrealistic combos
+            if brand=="Apple" and watt not in ("20W","30W"): 
+                continue
+            if brand=="Samsung" and watt in ("67W","80W","100W","120W"):
+                continue
+            charger_items.append((f"{brand} {watt} Fast Charger (Type-C Adapter)", base, brand))
+    # Add Apple 30W and some extras
+    charger_items += [("Apple 30W USB-C Power Adapter",3299,"Apple"),("Apple MagSafe Charger",4500,"Apple"),("Samsung 45W Super Fast Charger",2999,"Samsung"),("OnePlus SUPERVOOC 100W Adapter",3499,"OnePlus"),("Anker Nano 45W GaN Charger",2999,"Anker"),("Anker 65W GaN Prime Charger",4499,"Anker"),("Boat 20W Type-C Charger",599,"Boat"),("Boat 65W GaN Charger",1999,"Boat"),("Portronics 20W Adapto Charger",499,"Portronics"),("Portronics 65W GaN Charger",1899,"Portronics"),("Ambrane 20W Charger",599,"Ambrane"),("Ambrane 65W GaN Charger",1799,"Ambrane")]
+    # dedupe by name
+    seen=set(); uniq=[]
+    for n,p,b in charger_items:
+        if n in seen: continue
+        seen.add(n); uniq.append((n,p,b))
+    for idx,(name,online,brand) in enumerate(uniq,1):
+        initial_products += add([(name,online)], f"chg-{idx}", "Accessories", "Chargers & Adapters", brand, charger_img, ["Fast Charging","Safety Protection","Warranty Included","Compatible Devices"], f"{brand} charger.", "Fast Charge", 10)
+
+    # Cables
+    cable_items = []
+    for brand in ["Apple","Samsung","OnePlus","Boat","Anker","Portronics","Ambrane","Mi"]:
+        for typ, base in [("Type-C to Type-C Cable 1m",399),("Type-C to Lightning Cable 1m",799),("USB-A to Type-C Cable 1m",299),("USB-A to Lightning Cable 1m",699),("Type-C to Type-C Braided Cable 1.5m",599)]:
+            if brand!="Apple" and "Lightning" in typ: 
+                continue
+            if brand=="Apple" and ("USB-A to Type-C" in typ): 
+                continue
+            cable_items.append((f"{brand} {typ}", base, brand))
+    seen=set(); uniq=[]
+    for n,p,b in cable_items:
+        if n in seen: continue
+        seen.add(n); uniq.append((n,p,b))
+    for idx,(name,online,brand) in enumerate(uniq,1):
+        initial_products += add([(name,online)], f"cbl-{idx}", "Accessories", "Cables", brand, cable_img, ["Durable Build","Fast Charge Support","Tangle Resistant","Warranty"], f"{brand} charging/data cable.", "Cable", 15)
+
+    # Audio
+    audio_items = []
+    for name, online, brand in [
+        ("Apple AirPods (2nd Gen)",11999,"Apple"),("Apple AirPods (3rd Gen)",17999,"Apple"),("Apple AirPods Pro (2nd Gen)",22999,"Apple"),("Apple AirPods Max",59900,"Apple"),
+        ("Samsung Galaxy Buds2 Pro",14999,"Samsung"),("Samsung Galaxy Buds FE",7999,"Samsung"),("Samsung Galaxy Buds3",12999,"Samsung"),
+        ("OnePlus Buds 3",5499,"OnePlus"),("OnePlus Nord Buds 3 Pro",2999,"OnePlus"),("OnePlus Bullets Wireless Z2 ANC",1999,"OnePlus"),
+        ("Nothing Ear (a)",5999,"Nothing"),("Nothing Ear",9999,"Nothing"),("Nothing CMF Buds Pro 2",3999,"Nothing"),
+        ("Boat Airdopes 141",1299,"Boat"),("Boat Airdopes 161",999,"Boat"),("Boat Rockerz 255 Pro+",1299,"Boat"),("Boat Nirvana Ion",2299,"Boat"),("Boat Immortal 121",1499,"Boat"),
+        ("JBL Tune 230NC TWS",4999,"JBL"),("JBL Tune 760NC Headphones",5999,"JBL"),("JBL Wave Beam TWS",3499,"JBL"),
+        ("Sony WH-CH520 Headphones",4499,"Sony"),("Sony WF-C500 TWS",4999,"Sony"),("Sony WH-1000XM5",29990,"Sony"),
+        ("Realme Buds T300",2199,"Realme"),("Realme Buds Air 6",3299,"Realme"),
+        ("Noise Buds N1 Pro",1499,"Noise"),("Noise Air Buds Pro 3",1999,"Noise"),
+        ("Boult Audio Z40",1299,"Boult"),("Boult Klarity 3",2499,"Boult"),
+        ("Portronics Harmonics Twins S3",999,"Portronics"),
+    ]:
+        audio_items.append((name,online,brand))
+    # Add wired earphones/headsets variants
+    for brand, base in [("Boat",499),("JBL",999),("Samsung",799),("OnePlus",799),("Realme",599),("Mi",499)]:
+        audio_items.append((f"{brand} Wired Earphones with Mic (3.5mm)", base, brand))
+        audio_items.append((f"{brand} Type-C Wired Earphones with Mic", base+200, brand))
+    for idx,(name,online,brand) in enumerate(audio_items,1):
+        initial_products += add([(name,online)], f"aud-{idx}", "Accessories", "Audio & Earbuds", brand, audio_img, ["Clear Sound","Quality Build","Warranty","Best for daily use"], f"{brand} audio product.", "Audio", 8)
+
+    # Powerbanks
+    pb_items = []
+    for brand in ["Mi","Ambrane","Boat","Anker","Samsung","Portronics","Realme"]:
+        for cap, base in [("10000mAh",999),("20000mAh",1799),("30000mAh",2999)]:
+            if brand=="Samsung" and cap=="30000mAh": continue
+            if brand=="Realme" and cap=="30000mAh": continue
+            pb_items.append((f"{brand} {cap} Power Bank Fast Charging", base + (200 if brand in ["Anker","Samsung"] else 0), brand))
+    for idx,(name,online,brand) in enumerate(pb_items,1):
+        initial_products += add([(name,online)], f"pb-{idx}", "Accessories", "Power Banks", brand, powerbank_img, ["Fast Charging","Multi-port","Safety Protection","Travel Friendly"], f"{brand} power bank.", "Power Backup", 10)
+
+    # Cases & protectors & misc
+    misc = []
+    for brand in ["Apple","Samsung","OnePlus","Vivo","Oppo","Realme","Xiaomi","Nothing"]:
+        misc.append((f"{brand} Transparent Back Case (Popular Models)",299,brand))
+        misc.append((f"{brand} Shockproof Armor Case (Popular Models)",499,brand))
+        misc.append((f"{brand} Tempered Glass Screen Protector",199,brand))
+        misc.append((f"{brand} Camera Lens Protector",149,brand))
+    for idx,(name,online,brand) in enumerate(misc,1):
+        initial_products += add([(name,online)], f"msc-{idx}", "Accessories", "Cases & Protection", brand, case_img, ["Precise Fit","Protection","Value Price","In-store Stock"], f"{brand} protection accessory.", "Accessory", 20)
+
+    # Ensure we have lots of items (target ~1000) by adding model-specific charger/case variants
+    extra = []
+    phone_models = ["iPhone 13","iPhone 14","iPhone 15","iPhone 16","Samsung S23","Samsung S24","Samsung A15","Samsung A35","OnePlus Nord CE4","OnePlus 12R","Vivo V30","Vivo T3","Oppo Reno 12","Realme 12 Pro","Redmi Note 13","Redmi Note 14","Nothing Phone 2a","Moto G85","POCO X6","iQOO Z9"]
+    for i,m in enumerate(phone_models,1):
+        extra.append((f"{m} Premium Silicone Back Cover",349,"Universal"))
+        extra.append((f"{m} Matte Hard Case",399,"Universal"))
+        extra.append((f"{m} Printed Designer Case",299,"Universal"))
+        extra.append((f"{m} Tempered Glass (Full Glue)",249,"Universal"))
+        extra.append((f"{m} Camera Lens Guard",199,"Universal"))
+        extra.append((f"{m} Fast Charging Data Cable",349,"Universal"))
+    for idx,(name,online,brand) in enumerate(extra,1):
+        cat_sub = "Cases & Protection" if ("Case" in name or "Glass" in name or "Guard" in name) else "Cables"
+        img = case_img if cat_sub=="Cases & Protection" else cable_img
+        initial_products += add([(name,online)], f"ex-{idx}", "Accessories", cat_sub, brand, img, ["Model Compatible","Quality Checked","In-store Stock","Value Price"], "Model-specific mobile accessory.", "Popular", 12)
+
+    # More charger variants by watt/port to reach high count
+    more_chargers = []
+    for brand in ["Samsung","Xiaomi","Realme","Vivo","Oppo","iQOO","Motorola","Nokia","Infinix","Tecno"]:
+        for watt,base in [("18W",699),("25W",999),("33W",1199),("44W",1499),("67W",2199),("80W",2799)]:
+            more_chargers.append((f"{brand} Original {watt} Fast Charger", base, brand))
+    for idx,(name,online,brand) in enumerate(more_chargers,1):
+        initial_products += add([(name,online)], f"mc-{idx}", "Accessories", "Chargers & Adapters", brand, charger_img, ["Original Compatible","Fast Charging","Safe & Reliable","Warranty"], f"{brand} fast charger.", "Charger", 10)
+
+    # Cap/ensure around 1000
+    # add generic stock fillers with unique names if still short
+    i = 1
+    while len(initial_products) < 1000:
+        brand = ["Boat","Portronics","Ambrane","Mi","Zebronics","Ubon"][i % 6]
+        typ = ["USB LED Light","OTG Adapter Type-C","SIM Ejector Tool Kit","Mobile Stand Holder","Car Mobile Holder","Bluetooth Receiver","Selfie Stick","Phone Ring Holder","Cleaning Kit","Microfiber Cloth Pack"][i % 10]
+        online = 149 + (i % 20) * 50
+        initial_products += add([(f"{brand} {typ} - Model {i}", online)], f"gen-{i}", "Accessories", "Mobile Essentials", brand, case_img, ["Useful Accessory","In-store Stock","Value Price","Ready to Deliver"], "Mobile essential accessory.", "Essential", 15)
+        i += 1
+    initial_products = initial_products[:1000]
+
     for p in initial_products:
         cursor.execute("""
-            INSERT INTO products (id, name, category, sub_category, brand, price, original_price, stock, status, badge, rating, reviews, image, specs, description, updated_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        """, (p["id"], p["name"], p["category"], p["sub_category"], p["brand"], p["price"], p["original_price"], p["stock"], p["status"], p["badge"], p["rating"], p["reviews"], p["image"], json.dumps(p["specs"]), p["description"], datetime.now().isoformat()))
+            INSERT INTO products (id, name, category, sub_category, brand, price, original_price, online_price, stock, status, badge, rating, reviews, image, specs, description, updated_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """, (p["id"], p["name"], p["category"], p["sub_category"], p["brand"], p["price"], p["original_price"], p.get("online_price", 0), p["stock"], p["status"], p["badge"], p["rating"], p["reviews"], p["image"], json.dumps(p["specs"]), p["description"], datetime.now().isoformat()))
 
 # ---------------------------------------------------------------------------
 # Custom Request Handler

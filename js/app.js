@@ -2142,25 +2142,28 @@ function renderShopProducts() {
   const grid = document.getElementById("productsGrid");
   if (!grid) return;
   grid.innerHTML = "";
+  grid.classList.add("products-shelf-layout");
 
   const filtered = liveProducts.filter(prod => {
     const matchCat = (currentCategory === "all") || 
       (currentCategory === "Smartphones" && prod.category === "Smartphones") ||
       (currentCategory === "Accessories" && prod.category === "Accessories") ||
-      (currentCategory === "Chargers" && (prod.sub_category || prod.subCategory || '').includes("Charger")) ||
-      (currentCategory === "Audio" && (prod.sub_category || prod.subCategory || '').includes("Audio")) ||
-      (currentCategory === "Refurbished" && (prod.sub_category || prod.subCategory || '').includes("Refurbished"));
+      (currentCategory === "Chargers" && ((prod.sub_category || prod.subCategory || '').toLowerCase().includes("charger") || (prod.name||'').toLowerCase().includes("charger"))) ||
+      (currentCategory === "Audio" && ((prod.sub_category || prod.subCategory || '').toLowerCase().includes("audio") || (prod.name||'').toLowerCase().includes("airpod") || (prod.name||'').toLowerCase().includes("earbud") || (prod.name||'').toLowerCase().includes("head"))) ||
+      (currentCategory === "Refurbished" && (prod.sub_category || prod.subCategory || '').toLowerCase().includes("refurb"));
 
-    const matchSearch = prod.name.toLowerCase().includes(searchQuery) || 
-      prod.brand.toLowerCase().includes(searchQuery) ||
-      prod.category.toLowerCase().includes(searchQuery);
+    const q = searchQuery;
+    const matchSearch = !q || (prod.name||'').toLowerCase().includes(q) || 
+      (prod.brand||'').toLowerCase().includes(q) ||
+      (prod.category||'').toLowerCase().includes(q) ||
+      ((prod.sub_category || prod.subCategory || '')+'').toLowerCase().includes(q);
 
     return matchCat && matchSearch;
   });
 
   if (filtered.length === 0) {
     grid.innerHTML = `
-      <div style="grid-column: 1 / -1; text-align: center; padding: 3.5rem; background: white; border-radius: var(--radius-lg); border: 1px solid var(--border);">
+      <div style="text-align: center; padding: 3.5rem; background: white; border-radius: var(--radius-lg); border: 1px solid var(--border);">
         <i data-lucide="package-search" style="width: 48px; height: 48px; color: #94a3b8; margin: 0 auto 1rem auto;"></i>
         <h4>No Items Matching Your Search</h4>
         <p style="color: var(--text-muted); font-size: 0.9rem;">Check with our shop on WhatsApp for live offline stocks.</p>
@@ -2170,55 +2173,171 @@ function renderShopProducts() {
     return;
   }
 
-  filtered.forEach(prod => {
-    const priceText = (prod.price && prod.price > 0)
-      ? `₹${prod.price.toLocaleString()}`
-      : `<span style="font-size: 0.85rem; color: #d97706; font-weight: 700;">Price on Request (Admin Setting)</span>`;
+  // 3 horizontal rows (swipe) with many products
+  const rowCount = 3;
+  const rows = [[], [], []];
+  filtered.forEach((p, i) => rows[i % rowCount].push(p));
+  const rowTitles = ["New Phones & Top Picks", "Chargers, Cables & Power", "Earbuds, Headsets & Accessories"];
 
+  rows.forEach((items, rowIndex) => {
+    const section = document.createElement("div");
+    section.className = "product-shelf-row";
+    const title = rowTitles[rowIndex] || `More Products`;
+    section.innerHTML = `
+      <div class="product-shelf-head">
+        <div>
+          <h4 class="product-shelf-title">${title}</h4>
+          <p class="product-shelf-sub">${items.length} products • swipe to see more</p>
+        </div>
+        <div class="product-shelf-controls">
+          <button type="button" class="shelf-nav-btn" aria-label="Scroll left" onclick="scrollProductShelf(${rowIndex}, -1)"><i data-lucide="chevron-left" style="width:18px;height:18px;"></i></button>
+          <button type="button" class="shelf-nav-btn" aria-label="Scroll right" onclick="scrollProductShelf(${rowIndex}, 1)"><i data-lucide="chevron-right" style="width:18px;height:18px;"></i></button>
+        </div>
+      </div>
+      <div class="product-shelf-track" id="productShelfTrack-${rowIndex}"></div>
+    `;
+    grid.appendChild(section);
+    const track = section.querySelector(`#productShelfTrack-${rowIndex}`);
+
+    const initialCount = Math.min(items.length, 120);
+    const renderChunk = (start, end) => {
+      for (let i = start; i < end && i < items.length; i++) {
+        const prod = items[i];
+        const online = Number(prod.online_price || 0);
+        const ourPrice = Number(prod.price || 0);
+        const hasPrice = ourPrice > 0;
+        const onlineText = online > 0 ? `₹${online.toLocaleString('en-IN')}` : '';
+        const ourText = hasPrice ? `₹${ourPrice.toLocaleString('en-IN')}` : 'Price on Request';
+
+        const card = document.createElement("div");
+        card.className = "product-card product-card-shelf";
+        const stockText = prod.stock > 0 
+          ? `<span class="product-stock-tag"><i data-lucide="check-circle" style="width: 12px; height: 12px;"></i> ${prod.stock} In Stock</span>`
+          : `<span class="product-stock-tag" style="background: #ef4444;"><i data-lucide="x-circle" style="width: 12px; height: 12px;"></i> Out of Stock</span>`;
+
+        card.innerHTML = `
+          <div class="product-thumb-wrap">
+            <img src="${prod.image}" alt="${prod.name}" loading="lazy">
+            <span class="product-badge">${prod.badge || 'In Stock'}</span>
+            ${stockText}
+          </div>
+          <div class="product-content">
+            <div>
+              <div class="prod-meta-row">
+                <span>${prod.brand || ''} • ${prod.sub_category || prod.subCategory || prod.category || ''}</span>
+                <span class="prod-rating"><i data-lucide="star" style="width: 13px; height: 13px; fill: currentColor;"></i> ${prod.rating || 4.8}</span>
+              </div>
+              <h4 class="product-title">${prod.name}</h4>
+              <ul class="prod-specs-preview">
+                <li><i data-lucide="shield-check"></i> ${Array.isArray(prod.specs) ? prod.specs[0] : 'Genuine Warranty'}</li>
+                <li><i data-lucide="truck"></i> Doorstep delivery available</li>
+              </ul>
+            </div>
+            <div>
+              <div class="prod-price-row prod-price-compare">
+                ${onlineText ? `<span class="online-price-label">Online <s>${onlineText}</s></span>` : ''}
+                <span class="current-price">${ourText}</span>
+                ${onlineText && hasPrice ? `<span class="price-note">+10% store price</span>` : ''}
+              </div>
+              <div class="prod-actions">
+                <button class="btn-add-cart" onclick="addToCart('${prod.id}')" ${prod.stock <= 0 ? 'disabled style="background: #94a3b8; cursor: not-allowed;"' : ''}>
+                  <i data-lucide="shopping-bag" style="width: 15px; height: 15px;"></i> ${prod.stock <= 0 ? 'Sold Out' : 'Order Now'}
+                </button>
+                <button class="btn-quick-view" onclick="openProductQuickView('${prod.id}')">Details</button>
+              </div>
+            </div>
+          </div>
+        `;
+        track.appendChild(card);
+      }
+    };
+
+    renderChunk(0, initialCount);
+
+    window.__shelfItems = window.__shelfItems || {};
+    window.__shelfItems[rowIndex] = items;
+    section.dataset.rendered = String(initialCount);
+
+    if (items.length > initialCount) {
+      const moreWrap = document.createElement("div");
+      moreWrap.className = "shelf-load-more-wrap";
+      const remaining = items.length - initialCount;
+      moreWrap.innerHTML = `<button type="button" class="btn-secondary-hero shelf-load-more-btn" onclick="loadMoreShelfProducts(${rowIndex}, ${initialCount})">Load more (${remaining})</button>`;
+      section.appendChild(moreWrap);
+    }
+  });
+
+  lucide.createIcons();
+}
+
+function scrollProductShelf(rowIndex, dir) {
+  const track = document.getElementById(`productShelfTrack-${rowIndex}`);
+  if (!track) return;
+  const amount = Math.max(track.clientWidth * 0.8, 280);
+  track.scrollBy({ left: dir * amount, behavior: 'smooth' });
+}
+
+function loadMoreShelfProducts(rowIndex, start) {
+  const items = (window.__shelfItems || {})[rowIndex] || [];
+  const track = document.getElementById(`productShelfTrack-${rowIndex}`);
+  const section = track?.closest('.product-shelf-row');
+  if (!track || !section) return;
+  const rendered = Number(section.dataset.rendered || start || 0);
+  const next = Math.min(items.length, rendered + 120);
+  for (let i = rendered; i < next; i++) {
+    const prod = items[i];
+    const online = Number(prod.online_price || 0);
+    const ourPrice = Number(prod.price || 0);
+    const hasPrice = ourPrice > 0;
+    const onlineText = online > 0 ? `₹${online.toLocaleString('en-IN')}` : '';
+    const ourText = hasPrice ? `₹${ourPrice.toLocaleString('en-IN')}` : 'Price on Request';
     const card = document.createElement("div");
-    card.className = "product-card";
-
+    card.className = "product-card product-card-shelf";
     const stockText = prod.stock > 0 
-      ? `<span class="product-stock-tag"><i data-lucide="check-circle" style="width: 12px; height: 12px;"></i> ${prod.stock} In Shop Shelf</span>`
+      ? `<span class="product-stock-tag"><i data-lucide="check-circle" style="width: 12px; height: 12px;"></i> ${prod.stock} In Stock</span>`
       : `<span class="product-stock-tag" style="background: #ef4444;"><i data-lucide="x-circle" style="width: 12px; height: 12px;"></i> Out of Stock</span>`;
-
     card.innerHTML = `
       <div class="product-thumb-wrap">
         <img src="${prod.image}" alt="${prod.name}" loading="lazy">
-        <span class="product-badge">${prod.badge || 'Official'}</span>
+        <span class="product-badge">${prod.badge || 'In Stock'}</span>
         ${stockText}
       </div>
       <div class="product-content">
         <div>
           <div class="prod-meta-row">
-            <span>${prod.brand} • ${prod.sub_category || prod.subCategory || prod.category}</span>
+            <span>${prod.brand || ''} • ${prod.sub_category || prod.subCategory || prod.category || ''}</span>
             <span class="prod-rating"><i data-lucide="star" style="width: 13px; height: 13px; fill: currentColor;"></i> ${prod.rating || 4.8}</span>
           </div>
           <h4 class="product-title">${prod.name}</h4>
           <ul class="prod-specs-preview">
-            <li><i data-lucide="shield-check"></i> ${Array.isArray(prod.specs) ? prod.specs[0] : 'Genuine Brand Warranty'}</li>
-            <li><i data-lucide="truck"></i> Doorstep dispatch in 2 hrs</li>
+            <li><i data-lucide="shield-check"></i> ${Array.isArray(prod.specs) ? prod.specs[0] : 'Genuine Warranty'}</li>
+            <li><i data-lucide="truck"></i> Doorstep delivery available</li>
           </ul>
         </div>
         <div>
-          <div class="prod-price-row">
-            <span class="current-price">${priceText}</span>
+          <div class="prod-price-row prod-price-compare">
+            ${onlineText ? `<span class="online-price-label">Online <s>${onlineText}</s></span>` : ''}
+            <span class="current-price">${ourText}</span>
+            ${onlineText && hasPrice ? `<span class="price-note">+10% store price</span>` : ''}
           </div>
           <div class="prod-actions">
             <button class="btn-add-cart" onclick="addToCart('${prod.id}')" ${prod.stock <= 0 ? 'disabled style="background: #94a3b8; cursor: not-allowed;"' : ''}>
               <i data-lucide="shopping-bag" style="width: 15px; height: 15px;"></i> ${prod.stock <= 0 ? 'Sold Out' : 'Order Now'}
             </button>
-            <button class="btn-quick-view" onclick="openProductQuickView('${prod.id}')">
-              Details
-            </button>
+            <button class="btn-quick-view" onclick="openProductQuickView('${prod.id}')">Details</button>
           </div>
         </div>
       </div>
     `;
-
-    grid.appendChild(card);
-  });
-
+    track.appendChild(card);
+  }
+  section.dataset.rendered = String(next);
+  const btn = section.querySelector('.shelf-load-more-btn');
+  if (btn) {
+    const remaining = items.length - next;
+    if (remaining <= 0) btn.remove();
+    else btn.textContent = `Load more (${remaining})`;
+  }
   lucide.createIcons();
 }
 
