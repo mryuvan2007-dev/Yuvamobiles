@@ -271,7 +271,7 @@ def init_database():
         "shop_name": "Yuva Mobiles",
         "tagline": "Premium Quality • Best Price • Trusted Service",
         "phone": "+91 94432 89258",
-        "whatsapp": "919443289258",
+        "whatsapp": "919498040711",
         "email": "yuvamobiles02@gmail.com",
         "address": "Maccano Estate, Velappanchavadi, Poonamallee High Road, Chennai, Tamil Nadu - 600077",
         "map_link": "https://share.google/tgVATA9iNxbfaAJUW",
@@ -334,19 +334,19 @@ def init_database():
 
 def seed_services(cursor):
     initial_services = [
-        {"id": "screen-replacement", "title": "Screen / Display Replacement", "category": "Display", "short_desc": "Cracked glass, touch not working, vertical lines or black spots.", "duration": "45 mins", "starting_price": 0, "warranty": "6 Months Warranty", "doorstep_eligible": 1, "icon": "smartphone"},
-        {"id": "battery-replacement", "title": "Battery Health Replacement", "category": "Battery", "short_desc": "Fast battery drain, random shutdowns, swelling or sluggish speed.", "duration": "30 mins", "starting_price": 0, "warranty": "6 Months Replacement Warranty", "doorstep_eligible": 1, "icon": "battery-charging"},
-        {"id": "charging-audio", "title": "Charging Port & Audio Fix", "category": "Ports & Audio", "short_desc": "Slow charging, loose port, distorted speaker, or no mic sound.", "duration": "35 mins", "starting_price": 0, "warranty": "3 Months Warranty", "doorstep_eligible": 1, "icon": "zap"},
-        {"id": "camera-repair", "title": "Camera Glass & Sensor Fix", "category": "Camera", "short_desc": "Cracked lens glass, blurry focus, shaking camera or black screen.", "duration": "40 mins", "starting_price": 0, "warranty": "3 Months Warranty", "doorstep_eligible": 1, "icon": "camera"},
-        {"id": "water-damage", "title": "Water Damage Ultrasonic Care", "category": "Diagnostics", "short_desc": "Dropped in liquid, moisture detected, no display or dead handset.", "duration": "3 - 5 Hours", "starting_price": 0, "warranty": "30 Days Service Warranty", "doorstep_eligible": 0, "icon": "droplet"},
-        {"id": "motherboard-repair", "title": "Motherboard Chip-Level Repair", "category": "Motherboard", "short_desc": "Dead phone, CPU reballing, network IC failure, short circuit fix.", "duration": "24 Hours", "starting_price": 0, "warranty": "90 Days Warranty", "doorstep_eligible": 0, "icon": "cpu"},
-        {"id": "back-glass", "title": "Back Glass & Frame Housing", "category": "Body & Frame", "short_desc": "Cracked rear glass, bent outer frame, loose buttons, scuffed body.", "duration": "60 mins", "starting_price": 0, "warranty": "Original Finish", "doorstep_eligible": 1, "icon": "layers"},
-        {"id": "software-os", "title": "Software Flashing & OS Recovery", "category": "Software", "short_desc": "Stuck on boot loop logo, forgotten passcode, FRP, system update error.", "duration": "45 mins", "starting_price": 0, "warranty": "Complete Data Safety", "doorstep_eligible": 1, "icon": "refresh-cw"},
-        {"id": "speaker-mic", "title": "Loudspeaker, Earpiece & Mic Fix", "category": "Ports & Audio", "short_desc": "Low call volume, buzzing loudspeaker, muffled microphone or no ring.", "duration": "30 mins", "starting_price": 0, "warranty": "3 Months Warranty", "doorstep_eligible": 1, "icon": "volume-2"},
-        {"id": "network-wifi", "title": "Network, SIM & Wi-Fi IC Fix", "category": "Motherboard", "short_desc": "No service / searching network, SIM card not detected, weak Wi-Fi signal.", "duration": "45 mins", "starting_price": 0, "warranty": "90 Days Warranty", "doorstep_eligible": 1, "icon": "wifi"},
-        {"id": "buttons-flex", "title": "Power & Volume Flex Key Fix", "category": "Body & Frame", "short_desc": "Power button jammed, volume keys stuck, fingerprint scanner flex repair.", "duration": "30 mins", "starting_price": 0, "warranty": "3 Months Warranty", "doorstep_eligible": 1, "icon": "toggle-left"},
-        {"id": "biometric-sensor", "title": "In-Display Fingerprint & Face ID Repair", "category": "Diagnostics", "short_desc": "Biometric sensor error, face unlock failed, optical fingerprint replacement.", "duration": "60 mins", "starting_price": 0, "warranty": "90 Days Warranty", "doorstep_eligible": 1, "icon": "fingerprint"},
-        {"id": "deep-clean", "title": "Complete Anti-Dust & Sonic Cleansing", "category": "Diagnostics", "short_desc": "Acoustic chamber sonic dust extraction, charging port debris cleanup, UV sanitization.", "duration": "20 mins", "starting_price": 0, "warranty": "Instant Refresh", "doorstep_eligible": 1, "icon": "sparkles"}
+        {"id": "screen-replacement", "title": "Screen / Display Replacement", "category": "Display", "short_desc": "Cracked glass, touch not working, vertical lines or black spots.", "duration": "45 mins", "starting_price": 1499, "warranty": "6 Months Warranty", "doorstep_eligible": 1, "icon": "smartphone"},
+        {"id": "battery-replacement", "title": "Battery Health Replacement", "category": "Battery", "short_desc": "Fast battery drain, random shutdowns, swelling or sluggish speed.", "duration": "30 mins", "starting_price": 999, "warranty": "6 Months Replacement Warranty", "doorstep_eligible": 1, "icon": "battery-charging"},
+        {"id": "charging-audio", "title": "Charging Port & Audio Fix", "category": "Ports & Audio", "short_desc": "Slow charging, loose port, distorted speaker, or no mic sound.", "duration": "35 mins", "starting_price": 699, "warranty": "3 Months Warranty", "doorstep_eligible": 1, "icon": "zap"},
+        {"id": "camera-repair", "title": "Camera Glass & Sensor Fix", "category": "Camera", "short_desc": "Cracked lens glass, blurry focus, shaking camera or black screen.", "duration": "40 mins", "starting_price": 899, "warranty": "3 Months Warranty", "doorstep_eligible": 1, "icon": "camera"},
+        {"id": "water-damage", "title": "Water Damage Ultrasonic Care", "category": "Diagnostics", "short_desc": "Dropped in liquid, moisture detected, no display or dead handset.", "duration": "3 - 5 Hours", "starting_price": 799, "warranty": "30 Days Service Warranty", "doorstep_eligible": 0, "icon": "droplet"},
+        {"id": "motherboard-repair", "title": "Motherboard Chip-Level Repair", "category": "Motherboard", "short_desc": "Dead phone, CPU reballing, network IC failure, short circuit fix.", "duration": "24 Hours", "starting_price": 1499, "warranty": "90 Days Warranty", "doorstep_eligible": 0, "icon": "cpu"},
+        {"id": "back-glass", "title": "Back Glass & Frame Housing", "category": "Body & Frame", "short_desc": "Cracked rear glass, bent outer frame, loose buttons, scuffed body.", "duration": "60 mins", "starting_price": 999, "warranty": "Original Finish", "doorstep_eligible": 1, "icon": "layers"},
+        {"id": "software-os", "title": "Software Flashing & OS Recovery", "category": "Software", "short_desc": "Stuck on boot loop logo, forgotten passcode, FRP, system update error.", "duration": "45 mins", "starting_price": 499, "warranty": "Complete Data Safety", "doorstep_eligible": 1, "icon": "refresh-cw"},
+        {"id": "speaker-mic", "title": "Loudspeaker, Earpiece & Mic Fix", "category": "Ports & Audio", "short_desc": "Low call volume, buzzing loudspeaker, muffled microphone or no ring.", "duration": "30 mins", "starting_price": 599, "warranty": "3 Months Warranty", "doorstep_eligible": 1, "icon": "volume-2"},
+        {"id": "network-wifi", "title": "Network, SIM & Wi-Fi IC Fix", "category": "Motherboard", "short_desc": "No service / searching network, SIM card not detected, weak Wi-Fi signal.", "duration": "45 mins", "starting_price": 899, "warranty": "90 Days Warranty", "doorstep_eligible": 1, "icon": "wifi"},
+        {"id": "buttons-flex", "title": "Power & Volume Flex Key Fix", "category": "Body & Frame", "short_desc": "Power button jammed, volume keys stuck, fingerprint scanner flex repair.", "duration": "30 mins", "starting_price": 499, "warranty": "3 Months Warranty", "doorstep_eligible": 1, "icon": "toggle-left"},
+        {"id": "biometric-sensor", "title": "In-Display Fingerprint & Face ID Repair", "category": "Diagnostics", "short_desc": "Biometric sensor error, face unlock failed, optical fingerprint replacement.", "duration": "60 mins", "starting_price": 1099, "warranty": "90 Days Warranty", "doorstep_eligible": 1, "icon": "fingerprint"},
+        {"id": "deep-clean", "title": "Complete Anti-Dust & Sonic Cleansing", "category": "Diagnostics", "short_desc": "Acoustic chamber sonic dust extraction, charging port debris cleanup, UV sanitization.", "duration": "20 mins", "starting_price": 299, "warranty": "Instant Refresh", "doorstep_eligible": 1, "icon": "sparkles"}
     ]
     for s in initial_services:
         cursor.execute("""
@@ -968,8 +968,8 @@ class YuvaAppHandler(SimpleHTTPRequestHandler):
             conn.commit()
             conn.close()
 
-            # Admin WhatsApp Notification (to 9443289258) with full customer details
-            admin_phone = "9443289258"
+            # Admin WhatsApp Notification (to 9498040711) with full customer details
+            admin_phone = "9498040711"
             cost_str = f"Rs. {estimated_cost:,.2f}" if estimated_cost > 0 else "Free Inspection / Quote on Visit"
             notes_text = notes if notes else "None"
             
@@ -998,7 +998,7 @@ class YuvaAppHandler(SimpleHTTPRequestHandler):
                 f"⚡ *Action Required:* Please assign technician Ramesh (+91 98840 91823) and confirm doorstep visit with customer at {phone}."
             )
             admin_wa_url = f"https://wa.me/91{admin_phone}?text={quote(admin_msg)}"
-            sys.stderr.write(f"[ADMIN NOTIFICATION] Doorstep service booking {booking_id} notified to Admin WhatsApp 9443289258 for customer {name} ({phone}) at {address}\n")
+            sys.stderr.write(f"[ADMIN NOTIFICATION] Doorstep service booking {booking_id} notified to Admin WhatsApp 9498040711 for customer {name} ({phone}) at {address}\n")
 
             self.send_json({
                 "bookingId": booking_id,

@@ -567,16 +567,28 @@
               <i data-lucide="map-pin" style="color: #059669; width: 18px; height: 18px;"></i>
               <span>Doorstep Visit Address Details (Where should technician arrive?)</span>
             </h5>
+            <div class="location-fetch-row">
+              <button type="button" class="btn-location-fetch" id="btnFetchServiceLocation" onclick="fetchCurrentLocation('service')">
+                <i data-lucide="locate-fixed" style="width:16px;height:16px;"></i>
+                <span>Use my current location</span>
+              </button>
+              <span class="location-fetch-hint">Auto-fill address from Google Maps/location, or type manually.</span>
+            </div>
             <div class="booking-form-grid" style="margin-bottom: 0;">
               <div class="form-group">
-                <label for="doorstepFullAddress">Flat / House No., Street, Area & Landmark <span class="req">*</span></label>
-                <input type="text" id="doorstepFullAddress" class="form-control" placeholder="e.g. 4B, Sky Residency, Velappanchavadi, Poonamallee High Road, Chennai">
+                <label for="doorstepBlockNo">Door / Flat / Block No. <span class="req">*</span></label>
+                <input type="text" id="doorstepBlockNo" class="form-control" placeholder="e.g. 4B, Block A, Flat 12">
               </div>
               <div class="form-group">
                 <label for="doorstepPincode">Area Pincode <span class="req">*</span></label>
                 <input type="text" id="doorstepPincode" class="form-control" placeholder="e.g. 600077" value="600077">
               </div>
+              <div class="form-group full-width">
+                <label for="doorstepFullAddress">Street / Area / Landmark / City (Auto or Manual) <span class="req">*</span></label>
+                <textarea id="doorstepFullAddress" class="form-control" rows="2" placeholder="Auto-filled from location, or type manually (e.g. Sky Residency, Velappanchavadi, Chennai)"></textarea>
+              </div>
             </div>
+            <p id="serviceLocationStatus" class="location-status-msg" aria-live="polite"></p>
           </div>
 
           <!-- Summary & Confirm Bar -->
@@ -2262,15 +2274,30 @@
           </div>
 
           <div class="form-group">
-            <label for="orderAddress">Full Doorstep Delivery Address <span class="req">*</span></label>
-            <textarea id="orderAddress" class="form-control" rows="2" placeholder="House/Flat No, Apartment Name, Street, Landmark, Velappanchavadi, Chennai" required></textarea>
+            <label>Doorstep Delivery Address <span class="req">*</span></label>
+            <div class="location-fetch-row">
+              <button type="button" class="btn-location-fetch" id="btnFetchOrderLocation" onclick="fetchCurrentLocation('order')">
+                <i data-lucide="locate-fixed" style="width:16px;height:16px;"></i>
+                <span>Use my current location</span>
+              </button>
+              <span class="location-fetch-hint">Auto-fill from location, or type manually.</span>
+            </div>
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top:0.6rem;">
+              <div>
+                <label for="orderBlockNo" style="font-size:0.82rem; font-weight:600; margin-bottom:0.3rem; display:block;">Door / Flat / Block No. <span class="req">*</span></label>
+                <input type="text" id="orderBlockNo" class="form-control" placeholder="e.g. 4B, Block A">
+              </div>
+              <div>
+                <label for="orderPincode" style="font-size:0.82rem; font-weight:600; margin-bottom:0.3rem; display:block;">Pincode <span class="req">*</span></label>
+                <input type="text" id="orderPincode" class="form-control" value="600077" required>
+              </div>
+            </div>
+            <label for="orderAddress" style="font-size:0.82rem; font-weight:600; margin:0.6rem 0 0.3rem; display:block;">Street / Area / Landmark / City (Auto or Manual) <span class="req">*</span></label>
+            <textarea id="orderAddress" class="form-control" rows="2" placeholder="Auto-filled from location, or type manually (e.g. Sky Residency, Velappanchavadi, Chennai)" required></textarea>
+            <p id="orderLocationStatus" class="location-status-msg" aria-live="polite"></p>
           </div>
 
           <div class="booking-form-grid">
-            <div class="form-group">
-              <label for="orderPincode">Pincode <span class="req">*</span></label>
-              <input type="text" id="orderPincode" class="form-control" value="600077" required>
-            </div>
             <div class="form-group">
               <label for="orderDeliverySlot">Preferred Delivery Slot <span class="req">*</span></label>
               <select id="orderDeliverySlot" class="form-control" required>

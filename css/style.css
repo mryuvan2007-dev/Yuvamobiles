@@ -4007,3 +4007,47 @@ html { scroll-behavior: smooth; }
 @media (max-width: 480px) {
   .tracker-container-card { padding: 1rem !important; }
 }
+
+/* Location fetch (manual + current location) */
+.location-fetch-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.25rem 0 0.85rem;
+  flex-wrap: wrap;
+}
+.btn-location-fetch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1rem;
+  border-radius: 10px;
+  border: 1px solid #93c5fd;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+.btn-location-fetch:hover { background: #dbeafe; }
+.btn-location-fetch:disabled { opacity: 0.7; cursor: wait; }
+.location-fetch-hint {
+  font-size: 0.78rem;
+  color: #64748b;
+  line-height: 1.4;
+}
+.location-status-msg {
+  min-height: 1.2em;
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: #64748b;
+}
+.location-status-msg.success { color: #059669; }
+.location-status-msg.error { color: #dc2626; }
+.location-status-msg.info { color: #2563eb; }
+@media (max-width: 640px) {
+  .location-fetch-row { flex-direction: column; align-items: flex-start; }
+  .btn-location-fetch { width: 100%; justify-content: center; white-space: normal; }
+}

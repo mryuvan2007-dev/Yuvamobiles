@@ -1001,7 +1001,7 @@ async function loadAdminBookings() {
         <td>
           <div style="display: flex; gap: 0.35rem; align-items: center;">
             <button class="btn-stock-save" onclick="saveBookingChanges('${b.id}')" title="Save Status & Estimate">Save</button>
-            <a href="https://wa.me/919443289258?text=${encodeURIComponent(generateAdminBookingWhatsAppText({
+            <a href="https://wa.me/919498040711?text=${encodeURIComponent(generateAdminBookingWhatsAppText({
               id: b.id,
               customerName: b.customer_name,
               phone: b.phone,
@@ -1016,7 +1016,7 @@ async function loadAdminBookings() {
               date: b.date,
               timeSlot: b.time_slot,
               estimatedCost: b.estimated_cost
-            }))}" target="_blank" class="qty-btn" style="color: #059669; border-color: #86efac;" title="Open WhatsApp Alert for Admin 9443289258">
+            }))}" target="_blank" class="qty-btn" style="color: #059669; border-color: #86efac;" title="Open WhatsApp Alert for Admin 9498040711">
               <i data-lucide="message-circle" style="width: 13px; height: 13px;"></i>
             </a>
             <button class="qty-btn" style="color: #ef4444;" onclick="deleteBooking('${b.id}')" title="Delete Booking"><i data-lucide="trash-2" style="width: 13px; height: 13px;"></i></button>
@@ -2616,9 +2616,8 @@ function renderRepairIssuesGrid() {
     card.className = `issue-card ${isSelected ? 'selected' : ''}`;
     card.dataset.issueId = srv.id;
 
-    const priceLabel = (srv.starting_price && srv.starting_price > 0)
-      ? `From ₹${srv.starting_price.toLocaleString()}`
-      : (srv.startingPrice && srv.startingPrice > 0 ? `From ₹${srv.startingPrice.toLocaleString()}` : `Price on Quote`);
+    const p = (srv.starting_price && srv.starting_price > 0) ? srv.starting_price : ((srv.startingPrice && srv.startingPrice > 0) ? srv.startingPrice : 0);
+    const priceLabel = p > 0 ? `Starts from ₹${Number(p).toLocaleString('en-IN')}` : `Price on Quote`;
 
     card.innerHTML = `
       <div>
@@ -2796,13 +2795,18 @@ async function handleServiceBookingSubmit(e) {
   let pincode = "600077";
 
   if (locationType === "doorstep") {
+    const blockNo = (document.getElementById("doorstepBlockNo")?.value || "").trim();
     const doorAddress = document.getElementById("doorstepFullAddress").value.trim();
     pincode = document.getElementById("doorstepPincode").value.trim();
-    if (!doorAddress) {
-      showToast("Please enter your complete doorstep address for technician visit.", "warning");
+    if (!blockNo) {
+      showToast("Please enter your Door / Flat / Block number.", "warning");
       return;
     }
-    address = doorAddress;
+    if (!doorAddress) {
+      showToast("Please enter your address (use current location or type manually).", "warning");
+      return;
+    }
+    address = `${blockNo}, ${doorAddress}`;
   }
 
   let totalEstimate = 0;
@@ -2875,7 +2879,7 @@ async function handleServiceBookingSubmit(e) {
     date: date,
     timeSlot: timeSlot,
     estimatedCost: totalEstimate,
-    adminPhone: "9443289258",
+    adminPhone: "9498040711",
     adminWhatsAppUrl: res.ok ? res.data?.adminWhatsAppUrl : null
   };
 
@@ -2883,7 +2887,7 @@ async function handleServiceBookingSubmit(e) {
 }
 
 function generateAdminBookingWhatsAppText(booking) {
-  const adminPhone = "9443289258";
+  const adminPhone = "9498040711";
   const costString = booking.estimatedCost > 0 ? `₹${booking.estimatedCost.toLocaleString()}` : "Price Quote on Inspection / Free Visit";
   
   let addonsList = [];
@@ -3005,7 +3009,7 @@ function openBookingSuccessModal(booking) {
   const fullAdminMsg = generateAdminBookingWhatsAppText(booking);
   const encodedMsg = encodeURIComponent(fullAdminMsg);
   // Universal WhatsApp dispatch URL (supported on Mobile App, Web, and Desktop)
-  const adminWaUrl = `https://api.whatsapp.com/send?phone=919443289258&text=${encodedMsg}`;
+  const adminWaUrl = `https://api.whatsapp.com/send?phone=919498040711&text=${encodedMsg}`;
   
   whatsappBtn.href = adminWaUrl;
   whatsappBtn.setAttribute("target", "_blank");
@@ -3017,7 +3021,7 @@ function openBookingSuccessModal(booking) {
   whatsappBtn.style.boxShadow = "0 4px 14px rgba(37, 211, 102, 0.4)";
   whatsappBtn.innerHTML = `
     <i data-lucide="message-circle" style="width: 22px; height: 22px;"></i>
-    <span>👉 TAP TO SEND DETAILS TO ADMIN WHATSAPP (9443289258)</span>
+    <span>👉 TAP TO SEND DETAILS TO ADMIN WHATSAPP (9498040711)</span>
   `;
 
   // Prepend Admin Notification Confirmation Banner with direct 1-tap dispatch
@@ -3025,14 +3029,14 @@ function openBookingSuccessModal(booking) {
     <div style="background: #f0fdf4; border: 2px solid #22c55e; border-radius: var(--radius-md); padding: 1.15rem; margin-bottom: 1.5rem; text-align: center;">
       <div style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; color: #15803d; font-weight: 800; font-size: 1.05rem;">
         <i data-lucide="bell-ring" style="width: 22px; height: 22px; color: #16a34a;"></i>
-        <span>Send Booking Details to Admin at 9443289258</span>
+        <span>Send Booking Details to Admin at 9498040711</span>
       </div>
       <p style="margin: 0.5rem 0 1rem 0; font-size: 0.875rem; color: #166534; line-height: 1.5;">
         Your doorstep booking for <strong>${booking.brand} ${booking.model}</strong> is registered. Tap the green button below to send your complete address and repair request directly to the store manager on WhatsApp.
       </p>
       <a href="${adminWaUrl}" target="_blank" class="btn-checkout-doorstep" style="background: #16a34a; color: white; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; padding: 0.85rem; font-weight: 800; font-size: 1rem; text-decoration: none; border-radius: 8px;">
         <i data-lucide="send" style="width: 18px; height: 18px;"></i>
-        <span>Send WhatsApp to Admin (9443289258) Now</span>
+        <span>Send WhatsApp to Admin (9498040711) Now</span>
       </a>
       <div style="margin-top: 0.5rem; font-size: 0.75rem; color: #64748b;">
         (Opens your WhatsApp with all details pre-filled. Simply tap the green send button inside WhatsApp)
@@ -3288,8 +3292,12 @@ async function handleDoorstepOrderSubmit(e) {
   const name = document.getElementById("orderCustomerName").value.trim();
   const phone = document.getElementById("orderCustomerPhone").value.trim();
   const email = document.getElementById("orderCustomerEmail").value.trim();
-  const address = document.getElementById("orderAddress").value.trim();
+  const blockNo = (document.getElementById("orderBlockNo")?.value || "").trim();
+  const addressRaw = document.getElementById("orderAddress").value.trim();
   const pincode = document.getElementById("orderPincode").value.trim();
+  if (!blockNo) { showToast("Please enter Door / Flat / Block number.", "warning"); return; }
+  if (!addressRaw) { showToast("Please enter delivery address (use current location or type manually).", "warning"); return; }
+  const address = `${blockNo}, ${addressRaw}`;
   const paymentMethod = document.getElementById("orderPaymentMethod").value;
   const slot = document.getElementById("orderDeliverySlot").value;
 
@@ -3369,13 +3377,83 @@ function openOrderSuccessModal(order) {
   const waText = encodeURIComponent(
     `Hello Yuva Mobiles! I placed an order.\n\nOrder ID: ${order.id}\nCustomer: ${order.customerName} (${order.phone})\nTotal: ${totalStr}\nPayment: ${order.paymentMethod}\nDelivery Address: ${order.address}\n\nPlease dispatch to doorstep!`
   );
-  waBtn.href = `https://wa.me/919443289258?text=${waText}`;
+  waBtn.href = `https://wa.me/919498040711?text=${waText}`;
 
   modal.classList.add("active");
   lucide.createIcons();
   showToast(`Order ${order.id} confirmed!`, "info");
 }
 
+
+// --------------------------------------------------------------------------
+// Location Fetch (Current Location -> Address autofill, manual door/block no)
+// --------------------------------------------------------------------------
+async function fetchCurrentLocation(kind) {
+  const isService = kind === 'service';
+  const btn = document.getElementById(isService ? 'btnFetchServiceLocation' : 'btnFetchOrderLocation');
+  const status = document.getElementById(isService ? 'serviceLocationStatus' : 'orderLocationStatus');
+  const addrEl = document.getElementById(isService ? 'doorstepFullAddress' : 'orderAddress');
+  const pinEl = document.getElementById(isService ? 'doorstepPincode' : 'orderPincode');
+
+  const setStatus = (msg, type) => {
+    if (!status) return;
+    status.textContent = msg;
+    status.className = `location-status-msg ${type || ''}`.trim();
+  };
+
+  if (!navigator.geolocation) {
+    setStatus('Location is not supported on this device/browser. Please type address manually.', 'error');
+    return;
+  }
+
+  const oldHtml = btn ? btn.innerHTML : '';
+  if (btn) { btn.disabled = true; btn.innerHTML = '<span>Getting location...</span>'; }
+  setStatus('Requesting your current location permission...', 'info');
+
+  navigator.geolocation.getCurrentPosition(async (pos) => {
+    try {
+      const { latitude, longitude } = pos.coords;
+      setStatus('Location found. Fetching address...', 'info');
+      const resp = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}&addressdetails=1`, {
+        headers: { 'Accept': 'application/json' }
+      });
+      const data = await resp.json();
+      const a = data.address || {};
+      const parts = [
+        a.road || a.neighbourhood || a.suburb || a.hamlet || '',
+        a.residential || a.quarter || '',
+        a.city_district || a.town || a.village || a.city || a.county || '',
+        a.state_district || '',
+        a.state || '',
+      ].filter(Boolean);
+      // de-duplicate while preserving order
+      const uniq = [...new Set(parts)];
+      const addr = (data.display_name || uniq.join(', ')).trim();
+      if (addrEl && addr) addrEl.value = addr;
+      if (pinEl && a.postcode) pinEl.value = a.postcode;
+      // store coords for reference
+      const coords = ` (Lat ${latitude.toFixed(5)}, Lng ${longitude.toFixed(5)})`;
+      if (addrEl && addrEl.value && !addrEl.value.includes('Lat ')) {
+        // keep coords out of visible field to avoid clutter; status shows it
+      }
+      setStatus(`Address fetched from current location.${a.postcode ? ' Pincode filled.' : ''} Please enter Door/Block No manually.`, 'success');
+    } catch (err) {
+      console.warn('Reverse geocode failed', err);
+      setStatus('Could not fetch address automatically. Please type address manually.', 'error');
+    } finally {
+      if (btn) { btn.disabled = false; btn.innerHTML = oldHtml; lucide.createIcons(); }
+    }
+  }, (err) => {
+    console.warn('Geolocation error', err);
+    let msg = 'Could not get your location. Please type address manually.';
+    if (err && err.code === 1) msg = 'Location permission denied. Please allow location or type address manually.';
+    if (err && err.code === 2) msg = 'Location unavailable. Please type address manually.';
+    if (err && err.code === 3) msg = 'Location request timed out. Please type address manually.';
+    setStatus(msg, 'error');
+    if (btn) { btn.disabled = false; btn.innerHTML = oldHtml; lucide.createIcons(); }
+  }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+}
+window.fetchCurrentLocation = fetchCurrentLocation;
 // --------------------------------------------------------------------------
 // Live Status Tracker (Lookup Bookings & Orders from Server)
 // --------------------------------------------------------------------------
@@ -3512,7 +3590,7 @@ function renderBookingTracking(b) {
 
     <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
       <span style="font-size: 0.85rem; color: var(--text-muted);">Need immediate assistance or want to reschedule?</span>
-      <a href="https://wa.me/919443289258?text=Hi%20Yuva%20Mobiles,%20inquiring%20about%20booking%20${b.id}" target="_blank" class="btn-primary-hero" style="padding: 0.55rem 1.25rem; font-size: 0.85rem;">
+      <a href="https://wa.me/919498040711?text=Hi%20Yuva%20Mobiles,%20inquiring%20about%20booking%20${b.id}" target="_blank" class="btn-primary-hero" style="padding: 0.55rem 1.25rem; font-size: 0.85rem;">
         <i data-lucide="message-circle"></i> Chat with Yuva Support
       </a>
     </div>
@@ -3593,7 +3671,7 @@ function renderOrderTracking(o) {
 
     <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
       <span style="font-size: 0.85rem; color: var(--text-muted);">Questions about delivery route or cash payment?</span>
-      <a href="https://wa.me/919443289258?text=Hi%20Yuva%20Mobiles,%20inquiring%20about%20order%20${o.id}" target="_blank" class="btn-primary-hero" style="padding: 0.55rem 1.25rem; font-size: 0.85rem;">
+      <a href="https://wa.me/919498040711?text=Hi%20Yuva%20Mobiles,%20inquiring%20about%20order%20${o.id}" target="_blank" class="btn-primary-hero" style="padding: 0.55rem 1.25rem; font-size: 0.85rem;">
         <i data-lucide="phone-call"></i> Contact Yuva Rider
       </a>
     </div>
