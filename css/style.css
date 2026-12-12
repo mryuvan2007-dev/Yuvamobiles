@@ -4051,3 +4051,76 @@ html { scroll-behavior: smooth; }
   .location-fetch-row { flex-direction: column; align-items: flex-start; }
   .btn-location-fetch { width: 100%; justify-content: center; white-space: normal; }
 }
+
+/* ===== Mobile polish pass ===== */
+html, body { overflow-x: hidden; }
+body { width: 100%; }
+img, video { max-width: 100%; height: auto; }
+
+@media (max-width: 768px) {
+  .container { padding-left: 1rem; padding-right: 1rem; }
+  section { scroll-margin-top: 80px; }
+  .hero-section { padding: 2rem 0 2.25rem !important; overflow: hidden; }
+  .hero-title { font-size: 1.85rem !important; line-height: 1.2; }
+  .hero-desc { font-size: 0.95rem; line-height: 1.65; }
+  .hero-cta-group { flex-direction: column; align-items: stretch; }
+  .hero-cta-group .btn-primary-hero,
+  .hero-cta-group .btn-secondary-hero { width: 100%; justify-content: center; }
+  .hero-stats-row { gap: 0.75rem 1rem; }
+  .hero-stat-item h4 { font-size: 1.1rem; }
+  .section-header h2 { font-size: 1.6rem !important; line-height: 1.25; }
+  .section-header p { font-size: 0.92rem; }
+  .problem-solution-card, .trust-feature-card, .service-booking-card, .tracker-container-card, .contact-form-card { padding: 1rem !important; }
+  .feature-cards-grid { grid-template-columns: 1fr !important; gap: 0.85rem; }
+  .booking-form-grid { grid-template-columns: 1fr !important; gap: 0.75rem; }
+  .booking-form-grid .full-width { grid-column: auto; }
+  .issue-card { padding: 0.9rem; }
+  .issue-card h5 { font-size: 0.95rem; }
+  .issue-card p { font-size: 0.78rem; }
+  .issue-footer { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+  .shop-toolbar { flex-direction: column; align-items: stretch; }
+  .shop-search-wrap, .shop-filter-wrap { width: 100%; }
+  .shop-search-wrap input, .shop-filter-wrap select { width: 100%; }
+  .product-card { border-radius: 14px; }
+  .product-info { padding: 0.85rem; }
+  .cart-drawer { max-width: 100vw; width: 100vw; }
+  .cart-header, .cart-body, .cart-footer { padding-left: 1rem; padding-right: 1rem; }
+  .modal-content { width: calc(100vw - 2rem) !important; max-width: calc(100vw - 2rem) !important; margin: 1rem; padding: 1rem !important; max-height: calc(100vh - 2rem); overflow-y: auto; }
+  .modal-header h3 { font-size: 1.1rem; padding-right: 2rem; }
+  .auth-modal-content, .tracking-modal-content { padding: 1rem !important; }
+  .btn-confirm-service, .btn-checkout-doorstep, .btn-place-order, .btn-primary-hero, .btn-secondary-hero { min-height: 48px; }
+  .form-control, select.form-control, textarea.form-control { font-size: 16px !important; }
+  .location-card { padding: 0.85rem; }
+  .location-card-content h4 { font-size: 0.92rem; }
+  .location-card-content p { font-size: 0.76rem; }
+  .footer-grid { gap: 1.5rem; }
+  .footer-bottom { flex-direction: column; gap: 0.75rem; text-align: center; }
+  .admin-dashboard-shell { padding: 0.75rem; }
+  .admin-sidebar { position: static; width: 100%; height: auto; }
+  .admin-main { margin-left: 0; padding: 0.75rem; }
+  .admin-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { min-width: 640px; }
+  .floating-contact-stack { right: 12px; bottom: 12px; }
+}
+
+@media (max-width: 420px) {
+  .hero-title { font-size: 1.65rem !important; }
+  .hero-tag { font-size: 0.72rem; padding: 0.35rem 0.7rem; }
+  .brand-text-block h1 { font-size: 0.95rem; }
+  .top-bar-right .top-bar-item { font-size: 0.68rem; }
+  .issue-grid, .service-issues-grid { grid-template-columns: 1fr !important; }
+  .products-grid { grid-template-columns: 1fr !important; }
+  .hero-stats-row { flex-direction: column; align-items: flex-start; }
+  .stat-divider { display: none; }
+}
+
+/* Prevent decorative glow from creating overflow */
+.hero-section { overflow: hidden; position: relative; }
+.hero-bg-glow { max-width: 60vw; max-height: 60vw; }
+@media (max-width: 640px) {
+  .order-address-grid { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 768px) {
+  .pos-items-table, .admin-table { min-width: 520px; }
+  .sales-table-wrap, .table-responsive, .admin-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
