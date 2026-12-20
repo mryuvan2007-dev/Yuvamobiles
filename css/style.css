@@ -4198,3 +4198,85 @@ img, video { max-width: 100%; height: auto; }
   .product-shelf-track { grid-auto-columns: 78vw; }
   .product-shelf-head { align-items: flex-start; }
 }
+
+/* ===== Task 1: mobile breathing-room pass ===== */
+@media (max-width: 640px) {
+  .container { padding-left: 1.15rem; padding-right: 1.15rem; }
+  .top-bar-inner { padding: 0.55rem 1.15rem; gap: 0.5rem; }
+  .top-bar-left, .top-bar-right { gap: 0.4rem; }
+  .top-bar-right .top-bar-item { white-space: nowrap; }
+  .header-inner { padding: 0.85rem 1.15rem; gap: 0.75rem; }
+  .header-actions { gap: 0.5rem; }
+  .header-actions .btn-user-auth { padding: 0.55rem 0.7rem; font-size: 0.82rem; }
+  .header-actions .btn-icon-cart { width: 40px; height: 40px; }
+  .mobile-nav-drawer { padding: 1.1rem 1.15rem 1.35rem; }
+  .mobile-nav-links { gap: 1rem; }
+  .mobile-nav-links a { font-size: 0.98rem; padding: 0.65rem 0; }
+
+  .hero-section { padding: 2.5rem 0 2.75rem !important; }
+  .hero-title { font-size: 1.75rem !important; line-height: 1.28 !important; letter-spacing: -0.01em; }
+  .hero-desc { font-size: 0.92rem; line-height: 1.75; max-width: 34rem; }
+  .hero-cta-group { gap: 0.75rem; margin-top: 1.5rem; }
+  .hero-cta-group > * { min-height: 52px; }
+  .hero-stats-row { gap: 1rem; margin-top: 1.75rem; }
+  .hero-stat-item { padding: 0.85rem 0; }
+  .hero-stat-item h4 { font-size: 1.2rem; }
+
+  .section-header { margin-bottom: 1.5rem; }
+  .section-header h2 { font-size: 1.45rem !important; line-height: 1.35 !important; }
+  .section-header p { font-size: 0.88rem; line-height: 1.65; }
+
+  .feature-cards-grid, .service-issues-grid, .issue-grid { gap: 1rem !important; }
+  .problem-solution-card, .trust-feature-card, .service-booking-card, .tracker-container-card, .contact-form-card { padding: 1.25rem !important; border-radius: 16px; }
+  .problem-solution-card h3, .trust-feature-card h3 { font-size: 1.05rem; line-height: 1.35; }
+  .problem-solution-card p, .trust-feature-card p { font-size: 0.88rem; line-height: 1.65; }
+
+  .booking-wizard-wrapper { padding: 0.5rem; }
+  .issue-card { padding: 1.1rem !important; border-radius: 14px; }
+  .issue-card h5 { font-size: 0.98rem; line-height: 1.35; }
+  .issue-card p { font-size: 0.82rem; line-height: 1.55; }
+  .booking-form-grid { gap: 1rem !important; }
+  .form-group { margin-bottom: 0.35rem; }
+  .form-control { min-height: 50px; }
+  label, .form-label { margin-bottom: 0.45rem; font-size: 0.82rem; line-height: 1.35; }
+  .location-fetch-row { gap: 0.6rem; margin-bottom: 1rem; }
+  .location-fetch-hint { font-size: 0.76rem; line-height: 1.5; }
+
+  .products-shelf-layout { gap: 1.5rem; }
+  .product-shelf-row { padding: 1.1rem; border-radius: 18px; }
+  .product-shelf-head { margin-bottom: 1rem; }
+  .product-shelf-title { font-size: 1.1rem; }
+  .product-shelf-sub { font-size: 0.78rem; line-height: 1.45; }
+  .product-shelf-track { grid-auto-columns: 84vw; gap: 0.9rem; padding-bottom: 0.9rem; }
+  .product-card-shelf .product-thumb-wrap { height: 170px; }
+  .product-card-shelf .product-title { font-size: 0.92rem; line-height: 1.45; }
+  .prod-specs-preview li { font-size: 0.78rem; line-height: 1.45; }
+  .prod-price-compare { gap: 0.3rem; }
+  .prod-actions { gap: 0.5rem; margin-top: 0.85rem; }
+  .prod-actions > button { min-height: 46px; }
+
+  .modal-content { padding: 1.25rem !important; border-radius: 18px; }
+  .modal-body { padding: 0.25rem 0 0; }
+  .auth-tabs-row { gap: 0.5rem; margin-bottom: 1.25rem; }
+  .auth-tabs-row .tab-btn { flex: 1; min-height: 44px; }
+  .modal-body .form-group { margin-bottom: 0.9rem; }
+  .modal-body .btn-checkout-doorstep { margin-top: 0.5rem; }
+
+  .footer-grid { gap: 2rem; }
+  .footer-col { padding-bottom: 0.5rem; }
+  .footer-bottom { padding-top: 1.5rem; }
+  .floating-contact-stack { right: 10px; bottom: 10px; gap: 0.6rem; }
+}
+
+@media (max-width: 420px) {
+  .hero-title { font-size: 1.62rem !important; }
+  .hero-desc { font-size: 0.88rem; }
+  .section-header h2 { font-size: 1.35rem !important; }
+  .container { padding-left: 1rem; padding-right: 1rem; }
+  .header-inner { padding-left: 1rem; padding-right: 1rem; }
+  .header-actions .btn-user-auth { font-size: 0.78rem; padding: 0.5rem 0.55rem; }
+  .product-shelf-track { grid-auto-columns: 86vw; }
+  .product-shelf-row { padding: 0.9rem; }
+  .product-card-shelf .product-thumb-wrap { height: 158px; }
+  .issue-card { padding: 0.95rem !important; }
+}
