@@ -2,9 +2,26 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=1280">
+  <meta name="viewport" id="viewportMeta" content="width=device-width, initial-scale=1.0">
+<script>
+(function(){
+  try {
+    if (localStorage.getItem("yuva_desktop_view") === "1") {
+      var m = document.getElementById("viewportMeta");
+      if (m) m.setAttribute("content", "width=1280");
+    }
+  } catch(e) {}
+})();
+</script>
+<meta name="description" content="Yuva Mobiles - New smartphones, chargers, earbuds, accessories and trusted mobile repair with doorstep service in Chennai.">
+<meta name="theme-color" content="#0f172a">
+<meta property="og:title" content="Yuva Mobiles | Mobile Sales, Repairs & Doorstep Service">
+<meta property="og:description" content="Shop new phones, chargers, audio and accessories. Book trusted doorstep mobile repair at Yuva Mobiles.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yuvamobiles.onrender.com/">
+<meta property="og:image" content="https://yuvamobiles.onrender.com/assets/images/yuva-logo.jpg">
+<meta name="robots" content="index, follow">
   <title>Yuva Mobiles | Pre-Book Mobile Service & Shop Stock Doorstep Delivery</title>
-  <meta name="description" content="Yuva Mobiles - Premium Quality, Best Price, Trusted Service. Pre-book mobile repair services at your doorstep or store, and order smartphones & accessories delivered to your doorstep in 2 hours.">
   
   <!-- Favicon -->
   <link rel="icon" type="image/jpeg" href="assets/images/yuva-logo.jpg">
@@ -91,6 +108,9 @@
           </button>
         </div>
 
+        <button class="btn-icon-cart" id="viewModeToggle" onclick="toggleViewMode()" title="Switch mobile/desktop view" aria-label="Switch mobile/desktop view">
+          <i data-lucide="monitor-smartphone" style="width: 20px; height: 20px;"></i>
+        </button>
         <button class="btn-icon-cart" id="btnOpenCart" title="View Cart & Checkout">
           <i data-lucide="shopping-bag" style="width: 20px; height: 20px;"></i>
           <span class="cart-count" id="cartBadgeCount">0</span>
@@ -572,6 +592,10 @@
                 <i data-lucide="locate-fixed" style="width:16px;height:16px;"></i>
                 <span>Use my current location</span>
               </button>
+              <a class="btn-location-fetch btn-map-fallback" href="https://www.google.com/maps/search/?api=1" target="_blank" rel="noopener">
+                <i data-lucide="map" style="width:16px;height:16px;"></i>
+                <span>Open Google Maps</span>
+              </a>
               <span class="location-fetch-hint">Auto-fill address from Google Maps/location, or type manually.</span>
             </div>
             <div class="booking-form-grid" style="margin-bottom: 0;">
@@ -2280,6 +2304,10 @@
                 <i data-lucide="locate-fixed" style="width:16px;height:16px;"></i>
                 <span>Use my current location</span>
               </button>
+              <a class="btn-location-fetch btn-map-fallback" href="https://www.google.com/maps/search/?api=1" target="_blank" rel="noopener">
+                <i data-lucide="map" style="width:16px;height:16px;"></i>
+                <span>Open Google Maps</span>
+              </a>
               <span class="location-fetch-hint">Auto-fill from location, or type manually.</span>
             </div>
             <div class="order-address-grid" style="display:grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top:0.6rem;">
@@ -2339,10 +2367,13 @@
       </div>
       <div class="modal-body">
         <div id="bookingSuccessDetails"></div>
+        <p style="margin: 0 0 0.75rem; font-size: 0.85rem; color: #166534; background: #f0fdf4; border: 1px solid #bbf7d0; padding: 0.6rem 0.75rem; border-radius: 8px;">
+          WhatsApp will open with your booking details already typed. Please tap <strong>Send</strong> inside WhatsApp to notify our store.
+        </p>
         <div style="display: flex; gap: 0.75rem;">
           <a href="#" id="btnWhatsAppBooking" target="_blank" class="btn-checkout-doorstep" style="background: #25d366; text-decoration: none; flex: 1;">
             <i data-lucide="message-circle"></i>
-            <span>Send Details to Yuva WhatsApp</span>
+            <span>Open WhatsApp (then tap Send)</span>
           </a>
           <button class="btn-quick-view" onclick="closeModal('bookingSuccessModal')" style="padding: 0 1.5rem;">
             Close

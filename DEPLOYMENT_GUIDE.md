@@ -102,3 +102,21 @@ docker run -d -p 8000:8000 --name yuva-app yuva-mobiles
 - [x] Admin stock management: fix/change prices, add stock, delete stock.
 - [x] Admin service pricing portal: fix service rates, repair duration, warranty.
 - [x] Healthcheck endpoint `/api/health` returning 200 OK for uptime monitors.
+
+---
+
+## Live audit fixes applied
+
+1. Mobile-first viewport with header toggle for desktop view.
+2. Server-side product filtering and pagination (180 products per request) for faster load and working category/search filters across all 1000 products.
+3. Certified Refurbished stock created automatically so that filter is never empty.
+4. Admin portal is role-guarded and login state is restored from local storage.
+5. WhatsApp booking button says “Open WhatsApp (then tap Send)” and the success modal explains that Send must be tapped inside WhatsApp.
+6. Google Maps fallback button added beside current-location autofill.
+7. SEO/OG metadata and duplicate description removed.
+8. Frontend error logger added to local storage for debugging.
+
+## Free-tier sleep and persistent DB
+
+- `.github/workflows/keepalive.yml` pings `/api/health` every 10 minutes to reduce Render cold-start delay.
+- For always-on hosting with persistent data, deploy the included `docker-compose.yml`. It stores the SQLite database in the named volume `yuva_data` using `YUVA_DB_PATH=/app/data/yuva_mobiles.db`.

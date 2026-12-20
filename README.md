@@ -90,7 +90,19 @@ c:\antigravity\
 │   └── images\
 │       └── yuva-logo.jpg # Official Yuva Mobiles logo
 ├── Dockerfile            # Container deployment configuration
+├── docker-compose.yml    # Persistent Docker volume for the SQLite database
 ├── Procfile              # Cloud process declaration for Render / Railway
 ├── render.yaml           # Render deployment configuration
+├── .github\workflows\keepalive.yml  # Pings Render every 10 minutes
 └── requirements.txt      # Clean dependencies manifest
 ```
+
+---
+
+## Live reliability notes
+
+- Mobile is the default view. Use the header phone/monitor icon to switch to desktop view on a phone.
+- Products load in pages of 180 from `/api/products?limit=180&offset=0`. Category pills and search are filtered on the server.
+- `Certified Refurbished` stock is ensured automatically at startup.
+- Render free tier still sleeps between pings; the GitHub Action reduces warm-up delay but cannot make it a paid always-on service.
+- For a persistent database on a VM, use `docker compose up -d --build`. The database is stored in the named volume `yuva_data` at `/app/data/yuva_mobiles.db`.

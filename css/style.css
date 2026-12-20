@@ -4033,6 +4033,13 @@ html { scroll-behavior: smooth; }
 }
 .btn-location-fetch:hover { background: #dbeafe; }
 .btn-location-fetch:disabled { opacity: 0.7; cursor: wait; }
+.btn-map-fallback {
+  background: #f0fdf4;
+  border-color: #86efac;
+  color: #15803d;
+  text-decoration: none;
+}
+.btn-map-fallback:hover { background: #dcfce7; }
 .location-fetch-hint {
   font-size: 0.78rem;
   color: #64748b;

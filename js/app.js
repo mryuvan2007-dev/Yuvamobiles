@@ -6,6 +6,8 @@
 let currentUser = null;
 let authToken = localStorage.getItem("yuva_token") || null;
 let liveProducts = [];
+let liveProductsTotal = 0;
+let liveProductsOffset = 0;
 let liveServices = [];
 let selectedIssues = new Set();
 
@@ -23,6 +25,26 @@ document.addEventListener("DOMContentLoaded", async () => {
   initTestimonials();
   initFAQ();
   lucide.createIcons();
+});
+
+// --------------------------------------------------------------------------
+// View Mode (mobile/desktop toggle)
+// --------------------------------------------------------------------------
+function toggleViewMode() {
+  const current = localStorage.getItem("yuva_desktop_view") === "1";
+  localStorage.setItem("yuva_desktop_view", current ? "0" : "1");
+  showToast(current ? "Mobile view enabled." : "Desktop view enabled.", "info");
+  setTimeout(() => location.reload(), 350);
+}
+window.toggleViewMode = toggleViewMode;
+
+// Basic frontend error capture for debugging live issues
+window.addEventListener("error", (e) => {
+  try {
+    const logs = JSON.parse(localStorage.getItem("yuva_frontend_errors") || "[]");
+    logs.push({ msg: e.message, src: e.filename, line: e.lineno, time: new Date().toISOString() });
+    localStorage.setItem("yuva_frontend_errors", JSON.stringify(logs.slice(-20)));
+  } catch (err) {}
 });
 
 // --------------------------------------------------------------------------
@@ -138,16 +160,23 @@ function initNavigation() {
   const mobileDrawer = document.getElementById("mobileNavDrawer");
 
   if (mobileToggle && mobileDrawer) {
-    mobileToggle.addEventListener("click", () => {
-      mobileDrawer.classList.toggle("open");
+    const setNav = (open) => {
+      mobileDrawer.classList.toggle("open", open);
+      mobileToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    };
+    setNav(false);
+    mobileToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setNav(!mobileDrawer.classList.contains("open"));
     });
-
+    document.addEventListener("click", (e) => {
+      if (mobileDrawer.classList.contains("open") && !mobileDrawer.contains(e.target) && e.target !== mobileToggle) setNav(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") setNav(false);
+    });
     const links = mobileDrawer.querySelectorAll("a");
-    links.forEach(l => {
-      l.addEventListener("click", () => {
-        mobileDrawer.classList.remove("open");
-      });
-    });
+    links.forEach(l => l.addEventListener("click", () => setNav(false)));
   }
 
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -198,10 +227,16 @@ function showToast(message, type = "info") {
 // Authentication (Customer & Admin)
 // --------------------------------------------------------------------------
 async function initAuth() {
+  try {
+    const savedUser = localStorage.getItem("yuva_user");
+    if (savedUser && !currentUser) currentUser = JSON.parse(savedUser);
+  } catch (e) {}
+
   if (authToken) {
     const res = await apiRequest("/api/auth/me");
     if (res.ok && res.data.user) {
       currentUser = res.data.user;
+      localStorage.setItem("yuva_user", JSON.stringify(currentUser));
     } else {
       authToken = null;
       localStorage.removeItem("yuva_token");
@@ -223,6 +258,7 @@ async function initAuth() {
         authToken = res.data.token;
         currentUser = res.data.user;
         localStorage.setItem("yuva_token", authToken);
+        localStorage.setItem("yuva_user", JSON.stringify(currentUser));
         updateHeaderAuthUI();
         closeModal("authModal");
         showToast(`Welcome back, ${currentUser.name}!`, "info");
@@ -254,6 +290,7 @@ async function initAuth() {
         authToken = res.data.token;
         currentUser = res.data.user;
         localStorage.setItem("yuva_token", authToken);
+        localStorage.setItem("yuva_user", JSON.stringify(currentUser));
         updateHeaderAuthUI();
         closeModal("authModal");
         showToast(`Account created successfully! Welcome ${currentUser.name}.`, "info");
@@ -366,14 +403,14 @@ function updateHeaderAuthUI() {
   if (currentUser) {
     if (currentUser.role === "admin") {
       container.innerHTML = `
-        <button class="btn-user-auth btn-admin-pill" onclick="openAdminPortal()">
+        <button class="btn-user-auth btn-admin-pill" id="btnHeaderAuth" onclick="openAdminPortal()">
           <i data-lucide="shield" style="width: 15px; height: 15px;"></i>
           <span>Admin Portal</span>
         </button>
       `;
     } else {
       container.innerHTML = `
-        <button class="btn-user-auth logged-in" onclick="openCustomerDashboard()">
+        <button class="btn-user-auth logged-in" id="btnHeaderAuth" onclick="openCustomerDashboard()">
           <i data-lucide="user-check" style="width: 15px; height: 15px;"></i>
           <span>${currentUser.name.split(' ')[0]}</span>
         </button>
@@ -381,7 +418,7 @@ function updateHeaderAuthUI() {
     }
   } else {
     container.innerHTML = `
-      <button class="btn-user-auth" onclick="openAuthModal()">
+      <button class="btn-user-auth" id="btnHeaderAuth" onclick="openAuthModal()">
         <i data-lucide="user" style="width: 16px; height: 16px;"></i>
         <span>Login / Sign Up</span>
       </button>
@@ -395,6 +432,7 @@ function logoutUser() {
   authToken = null;
   currentUser = null;
   localStorage.removeItem("yuva_token");
+  localStorage.removeItem("yuva_user");
   updateHeaderAuthUI();
   closeModal("adminPortalModal");
   closeModal("customerDashboardModal");
@@ -595,11 +633,17 @@ function switchCustTab(tab) {
 // Admin Management Portal
 // --------------------------------------------------------------------------
 function openAdminPortal() {
+  if (!currentUser || currentUser.role !== "admin") {
+    showToast("Admin access required. Please sign in with the admin account.", "warning");
+    openAuthModal();
+    return;
+  }
   const modal = document.getElementById("adminPortalModal");
   modal.classList.add("active");
   switchAdminTab("overview");
   lucide.createIcons();
 }
+window.openAdminPortal = openAdminPortal;
 
 function switchAdminTab(tab) {
   const tabs = ["overview", "sales", "purchases", "expenses", "stock", "services", "bookings", "orders", "customers", "settings"];
@@ -2095,15 +2139,43 @@ async function deleteExpense(id) {
 // --------------------------------------------------------------------------
 // Products & Live Stock
 // --------------------------------------------------------------------------
+function buildProductQuery(offset = 0) {
+  const parts = [`limit=180`, `offset=${offset}`];
+  if (currentCategory && currentCategory !== "all") parts.push(`category=${encodeURIComponent(currentCategory)}`);
+  if (searchQuery) parts.push(`q=${encodeURIComponent(searchQuery)}`);
+  return `/api/products?${parts.join("&")}`;
+}
+
 async function loadLiveProducts() {
-  const res = await apiRequest("/api/products");
-  if (res.ok && res.data.products && res.data.products.length > 0) {
+  const res = await apiRequest(buildProductQuery(0));
+  if (res.ok && res.data.products) {
     liveProducts = res.data.products;
+    liveProductsTotal = res.data.total || res.data.products.length;
+    liveProductsOffset = res.data.products.length;
   } else {
     liveProducts = INVENTORY_PRODUCTS;
+    liveProductsTotal = INVENTORY_PRODUCTS.length;
+    liveProductsOffset = liveProducts.length;
   }
   renderShopProducts();
 }
+
+async function loadMoreLiveProducts() {
+  if (liveProductsOffset >= liveProductsTotal) {
+    showToast("All products are already loaded.", "info");
+    return;
+  }
+  const res = await apiRequest(buildProductQuery(liveProductsOffset));
+  if (res.ok && res.data.products && res.data.products.length > 0) {
+    liveProducts = liveProducts.concat(res.data.products);
+    liveProductsOffset += res.data.products.length;
+    renderShopProducts();
+    showToast(`Loaded ${liveProducts.length} products.`, "info");
+  } else {
+    showToast("Could not load more products right now.", "warning");
+  }
+}
+window.loadMoreLiveProducts = loadMoreLiveProducts;
 
 async function loadLiveServices() {
   const res = await apiRequest("/api/services");
@@ -2121,18 +2193,21 @@ function initShopInventory() {
   const catButtons = document.querySelectorAll(".cat-pill-btn");
   const searchInput = document.getElementById("shopSearchInput");
 
+  let productSearchTimer = null;
+
   catButtons.forEach(btn => {
     btn.addEventListener("click", () => {
       catButtons.forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       currentCategory = btn.dataset.category;
-      renderShopProducts();
+      loadLiveProducts();
     });
   });
 
   searchInput.addEventListener("input", (e) => {
     searchQuery = e.target.value.toLowerCase().trim();
-    renderShopProducts();
+    clearTimeout(productSearchTimer);
+    productSearchTimer = setTimeout(loadLiveProducts, 250);
   });
 
   renderShopProducts();
@@ -2266,6 +2341,18 @@ function renderShopProducts() {
       section.appendChild(moreWrap);
     }
   });
+
+  if (liveProductsOffset < liveProductsTotal) {
+    const globalMore = document.createElement("div");
+    globalMore.style.cssText = "text-align:center; margin-top:0.5rem;";
+    globalMore.innerHTML = `<button type="button" class="btn-primary-hero" onclick="loadMoreLiveProducts()" style="min-width:240px;">Load more products (${liveProductsTotal - liveProductsOffset} remaining)</button>`;
+    grid.appendChild(globalMore);
+  } else if (liveProductsTotal > 0) {
+    const done = document.createElement("div");
+    done.style.cssText = "text-align:center; color:#64748b; font-size:0.85rem; padding:0.5rem;";
+    done.textContent = `Showing all ${liveProductsTotal} products.`;
+    grid.appendChild(done);
+  }
 
   lucide.createIcons();
 }

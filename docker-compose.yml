@@ -1,0 +1,15 @@
+services:
+  yuva-mobiles:
+    build: .
+    container_name: yuva-mobiles
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      PORT: 8000
+      YUVA_DB_PATH: /app/data/yuva_mobiles.db
+    volumes:
+      - yuva_data:/app/data
+
+volumes:
+  yuva_data:
